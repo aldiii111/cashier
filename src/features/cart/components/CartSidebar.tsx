@@ -27,7 +27,7 @@ function CartSidebar() {
   return (
     <aside className="flex w-full md:w-72 lg:w-80 xl:w-96 shrink-0 flex-col justify-between overflow-hidden rounded-xl bg-popover p-3 sm:p-3.5 gap-2.5 sm:gap-3 shadow-xs">
       <div className="flex flex-col gap-2 sm:gap-2.5">
-        <h2 className="text-base font-semibold">Order Detail</h2>
+        <h2 className="text-md font-semibold">Order Detail</h2>
         <Card size="sm">
           <CardContent>
             <CustomerInfo />
