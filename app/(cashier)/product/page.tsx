@@ -101,14 +101,14 @@ export default function ProductPage() {
           </h2>
         </div>
 
-        <div className="relative w-full sm:w-44">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+        <div className="flex w-full sm:w-52 items-center gap-2 rounded-xl bg-muted/70 border border-border/40 px-2.5 py-1.5 transition-shadow focus-within:ring-2 focus-within:ring-ring/40">
+          <Search className="size-4 text-muted-foreground shrink-0" />
           <Input
             type="text"
             placeholder="Search..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-8 h-8 text-xs sm:text-sm bg-background/60 rounded-lg transition-shadow focus-within:ring-2 focus-within:ring-ring/40"
+            className="h-5.5 w-full border-0 bg-transparent p-0 text-xs sm:text-[13px] font-medium text-foreground placeholder:text-muted-foreground shadow-none focus-visible:ring-0 outline-none md:text-[13px]"
           />
         </div>
       </div>

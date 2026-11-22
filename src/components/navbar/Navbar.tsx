@@ -41,7 +41,7 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium transition-all select-none border border-border/40",
+                "inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium transition-all select-none border",
                 item.isActive
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:bg-background/80 hover:text-foreground hover:border-border hover:bg-muted/55"
