@@ -53,20 +53,20 @@ function CardProduct({ dish, onAddToCart, className }: CardProductProps) {
         )}
       </div>
 
-      <div className="flex flex-col flex-1 justify-between gap-2">
+      <div className="flex flex-col flex-1 justify-between gap-2.5">
         <h3
-          className="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 leading-snug"
+          className="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 leading-snug px-0.5"
           title={dish.name}
         >
           {dish.name}
         </h3>
 
-        <div className="flex items-end justify-between gap-2 mt-auto pt-1">
-          <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase font-medium leading-none mb-0.5">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-muted/70 p-1.5 mt-auto">
+          <div className="flex flex-col justify-center pl-1">
+            <span className="text-[10px] text-muted-foreground uppercase font-medium leading-tight mb-0.5">
               Price
             </span>
-            <span className="text-xs sm:text-sm font-bold text-foreground">
+            <span className="text-xs sm:text-sm font-bold text-foreground leading-tight">
               ${dish.price.toFixed(dish.price % 1 === 0 ? 0 : 1)}
             </span>
           </div>
@@ -76,10 +76,10 @@ function CardProduct({ dish, onAddToCart, className }: CardProductProps) {
             onClick={() => onAddToCart?.(dish)}
             disabled={isSoldOut}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border border-border/80 px-2 sm:px-2.5 py-1 text-xs font-medium transition-colors select-none",
+              "h-8 inline-flex items-center gap-1.5 rounded-lg border border-border/80 px-2.5 text-xs font-medium transition-colors select-none",
               isSoldOut
-                ? "opacity-50 cursor-not-allowed bg-muted/40 text-muted-foreground"
-                : "bg-background/80 text-foreground hover:bg-muted/80 active:scale-95 cursor-pointer"
+                ? "opacity-50 cursor-not-allowed bg-muted/40 text-muted-foreground border-border/40"
+                : "bg-background text-foreground hover:bg-background/69 active:scale-95 cursor-pointer shadow-2xs"
             )}
           >
             <ShoppingCart className="size-3.5" />

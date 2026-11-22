@@ -20,12 +20,12 @@ function FilterBadge({
       className={cn(
         "inline-flex items-center whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all select-none border cursor-pointer",
         isActive
-          ? "bg-primary text-primary-foreground shadow-xs"
-          : "text-muted-foreground hover:bg-background/80 hover:text-foreground hover:border-border hover:bg-muted/55",
+          ? "border-primary bg-background text-primary shadow-xs font-semibold hover:bg-background/90"
+          : "border-border/40 bg-muted/60 text-foreground/80 hover:bg-muted hover:border-border hover:text-foreground hover:shadow-2xs",
         className,
       )}
     >
-      {label}
+      <span>{label}</span>
     </button>
   );
 }
