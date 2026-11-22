@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/src/components/ui/input";
 import { ScrollArea } from "@/src/components/ui/scroll-area";
 import { CardList, CardProduct, FilterBadge } from "@/src/features/product";
+import type { Dish } from "@/src/types";
 
 const CATEGORIES = [
   "Show all",
@@ -17,12 +18,82 @@ const CATEGORIES = [
   "Bundles",
 ];
 
+const DUMMY_DISHES: Dish[] = [
+  {
+    id: "dish-1",
+    name: "Grilled Salmon Grain Bowl",
+    price: 9.2,
+    category: "Nourish Bowls",
+    stock: "Sold Out",
+    image: "/1.webp",
+  },
+  {
+    id: "dish-2",
+    name: "Midnight Berry Acai Bowl",
+    price: 7.3,
+    category: "Yogurt Bowls",
+    stock: "Available",
+    image: "/2.webp",
+  },
+  {
+    id: "dish-3",
+    name: "Zesty Salmon Salad Bowl",
+    price: 11.7,
+    category: "Nourish Bowls",
+    stock: "Available",
+    image: "/1.webp",
+  },
+  {
+    id: "dish-4",
+    name: "Sunshine Pitaya Bowl",
+    price: 10.5,
+    category: "Yogurt Bowls",
+    stock: "Available",
+    image: "/3.webp",
+  },
+  {
+    id: "dish-5",
+    name: "Zen Buddha Bowl",
+    price: 11.6,
+    category: "Nourish Bowls",
+    stock: "Available",
+    image: "/2.webp",
+  },
+  {
+    id: "dish-6",
+    name: "Garden Chicken Wrap",
+    price: 7.2,
+    category: "Handhelds & Wraps",
+    stock: "Sold Out",
+    image: "/3.webp",
+  },
+  {
+    id: "dish-7",
+    name: "Berry Starburst Bowl",
+    price: 8.3,
+    category: "Yogurt Bowls",
+    stock: "Sold Out",
+    image: "/2.webp",
+  },
+];
+
 export default function ProductPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Show all");
 
+  const filteredDishes = useMemo(() => {
+    return DUMMY_DISHES.filter((dish) => {
+      const matchesCategory =
+        selectedCategory === "Show all" || dish.category === selectedCategory;
+      const matchesSearch = dish.name
+        .toLowerCase()
+        .includes(searchQuery.trim().toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [searchQuery, selectedCategory]);
+
   return (
-    <div className="flex flex-1 flex-col gap-3 sm:gap-4 min-h-0">
+    <div className="flex flex-1 flex-col gap-2 sm:gap-2.5 min-h-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shrink-0 p-0.5">
         <div>
           <h2 className="text-md font-semibold">
@@ -53,11 +124,15 @@ export default function ProductPage() {
         ))}
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 pr-1">
-        <CardList isEmpty={false}>
-          <CardProduct />
-        </CardList>
-      </ScrollArea>
+      <div className="flex-1 min-h-0 overflow-hidden -mr-2.5 sm:-mr-3 pr-1">
+        <ScrollArea className="h-full overscroll-contain">
+          <CardList isEmpty={filteredDishes.length === 0}>
+            {filteredDishes.map((dish) => (
+              <CardProduct key={dish.id} dish={dish} />
+            ))}
+          </CardList>
+        </ScrollArea>
+      </div>
     </div>
   );
 }

@@ -17,7 +17,7 @@ function CartList({ children, isEmpty = false }: CartListProps) {
     );
   }
 
-  return <div className="flex flex-col gap-2 pr-1">{children}</div>;
+  return <div className="flex flex-col gap-2 pr-3 sm:pr-3.5">{children}</div>;
 }
 
 export default CartList;
