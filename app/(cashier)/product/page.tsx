@@ -1,10 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { Input } from "@/src/components/ui/input";
 import { ScrollArea } from "@/src/components/ui/scroll-area";
-import { CardList, CardProduct, FilterBadge } from "@/src/features/product";
+import {
+  CardList,
+  CardProduct,
+  FilterBadge,
+  SearchBar,
+} from "@/src/features/product";
 import type { Dish } from "@/src/types";
 
 const CATEGORIES = [
@@ -101,16 +104,11 @@ export default function ProductPage() {
           </h2>
         </div>
 
-        <div className="flex w-full sm:w-52 items-center gap-2 rounded-xl bg-muted/70 border border-border/40 px-2.5 py-1.5 transition-shadow focus-within:ring-2 focus-within:ring-ring/40">
-          <Search className="size-4 text-muted-foreground shrink-0" />
-          <Input
-            type="text"
-            placeholder="Search..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-5.5 w-full border-0 bg-transparent p-0 text-xs sm:text-[13px] font-medium text-foreground placeholder:text-muted-foreground shadow-none focus-visible:ring-0 outline-none md:text-[13px]"
-          />
-        </div>
+        <SearchBar
+          value={searchQuery}
+          onValueChange={setSearchQuery}
+          placeholder="Search..."
+        />
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0">
