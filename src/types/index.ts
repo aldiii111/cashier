@@ -1,4 +1,4 @@
-export type UserRole = "cashier" | "admin";
+  export type UserRole = "cashier" | "admin";
 export type Stock = "Sold Out" | "Available";
 export type OrderType = "Dine in" | "Take away";
 export type OrderStatus = "Completed" | "Refunded";

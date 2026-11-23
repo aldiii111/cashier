@@ -6,8 +6,8 @@ History memakai dua kolom seperti POSLayout: daftar di kiri, detail di kanan. Pa
 │                                       │ ● Completed   12 Nov 14:20│
 │                                       │ ───────────────────────── │
 │                                       │ Angelina Jolie            │
-│ ┌ Ringkasan: 48 order · $1,240 · 3 ┐  │ Dine in · Table 06        │
-│ └ refund ──────────────────────────┘  │ ───────────────────────── │
+│                                         │ Dine in · Table 06        │
+│                                       │ ───────────────────────── │
 │ Order   Waktu    Pelanggan  Total ... │ 4 items                   │
 │ #0231●  14:20   Angelina    $44.6  ⋯  │  Zesty Salmon Bowl  ×1    │
 │ #0230   14:05   Brad        $23.1  ⋯  │   No Tomato · Extra Mayo  │
