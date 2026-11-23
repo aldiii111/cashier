@@ -1,68 +1,70 @@
 # Cashier POS Application
 
-Web application kasir (Point of Sale) berbasis web yang sedang aktif saya kembangkan sebagai proyek portofolio lanjutan, setelah sebelumnya membangun proyek **Food Ordering**, **MyRecipe**, dan **DevSocial**.
+A web-based Point of Sale (POS) application that I am actively developing as a follow-up portfolio project, following my work on **Food Ordering**, **MyRecipe**, and **DevSocial**.
 
-Fokus utama pada proyek ini adalah membangun antarmuka kasir yang cepat, responsif, dan nyaman digunakan untuk operasional harian di perangkat tablet maupun desktop.
-
----
-
-## Tantangan & Pendekatan Teknis
-
-Berbeda dengan aplikasi web pada umumnya, aplikasi kasir memiliki kebutuhan interaksi yang spesifik:
-
-1. **Single-Viewport Layout (Bebas Window Scroll)**
-   Kasir membutuhkan antarmuka yang selalu terkunci dalam satu layar (`100vh`). Scrolling hanya terjadi di dalam kontainer yang dituju (katalog produk dan daftar keranjang), sehingga header dan panel samping tetap berada di posisinya.
-2. **Komposisi Komponen Minimal Prop-Drilling**
-   Komponen pembungkus seperti `CardList` dan `HistoryList` dirancang sebagai kontainer murni yang hanya menangani tata letak dan kondisi kosong (*empty state*). Data transaksi dan produk dirender langsung di tingkat halaman melalui `children`.
-3. **Presisi Tata Letak & Scrollbar**
-   Penggunaan kombinasi margin negatif dan *padding-right* pada kontainer scroll memastikan scrollbar menempel tepat di sisi tepi kontainer tanpa menimpa nominal harga atau batas kartu produk.
+The main goal of this project is to build a cashier interface that is fast, responsive, and comfortable for daily operations across both tablet and desktop screens.
 
 ---
 
-## Fitur yang Sudah Diimplementasikan
+## Technical Challenges & Approach
 
-### 1. Katalog Menu (`/product`)
-* **Grid Produk:** Kartu menu dengan thumbnail gambar, label ketersediaan stok (*Available* / *Sold out*), harga, dan tombol *Add to Cart*.
-* **Filter Kategori:** Filter berbentuk pill dengan batas tipis yang selaras dengan tema input, dirancang tanpa pergeseran tata letak (*layout shift*) saat status aktif berganti.
-* **SearchBar Modular:** Komponen input pencarian terpisah yang dapat digunakan ulang di halaman lain. Mendukung pembersihan teks instan serta kompatibel dengan handler `onChange` standar maupun `onValueChange` berbasis string.
+Unlike standard web applications, a cashier POS interface has very specific interaction requirements:
 
-### 2. Panel Transaksi (`CartSidebar`)
-* Terletak di sisi kanan halaman kasir untuk memantau transaksi yang sedang aktif.
-* Form informasi pelanggan sederhana (nama pelanggan, tipe pesanan *Dine in* / *Take away*, dan nomor meja).
-* Daftar item pesanan scrollable dengan tombol penyesuaian kuantitas (`+` / `-`), catatan menu, dan total harga.
+1. **Single-Viewport Layout (Zero Window Scroll)**
+   Cashiers need an interface that stays locked within a single screen (`100vh`). Scrolling must strictly occur inside dedicated containers (the product catalog and order cart), ensuring top headers and side panels remain permanently accessible.
+2. **Composition with Minimal Prop-Drilling**
+   Wrapper components like `CardList` and `HistoryList` act as pure layout containers that only handle overall structure and empty states. Data mapping and click handlers remain directly at the page level via `children`.
+3. **Layout Precision & Custom Scrollbars**
+   By pairing negative margins with internal right-padding on scroll containers, custom scrollbars stay neatly pinned against container edges without overlaying price labels or card borders.
 
-### 3. Riwayat Transaksi (`/history`)
-* Tabel riwayat pesanan bergaya kartu minimalis.
-* **Sticky Column Header:** Baris judul kolom (*Invoice, Date & Time, Customer, Payment, Total*) yang tetap diam di atas saat data transaksi digulung.
-* Indikator status visual (*Completed* dengan dot hijau dan *Refunded* dengan dot merah).
-* Disiapkan dengan kontrol paginasi di bagian footer tabel.
+---
+
+## Current Features
+
+### 1. Product Catalog (`/product`)
+* **Product Grid:** Dish cards featuring image thumbnails, real-time stock badges (*Available* / *Sold out*), price tags, and quick-action *Add to Cart* buttons.
+* **Category Filters:** Pill-style category buttons with subtle micro-borders matching the input theme, engineered without layout shifts when switching active states.
+* **Modular SearchBar:** An isolated, reusable search input component supporting instant clearing (`X`) and accepting both native `onChange` events and direct string callbacks via `onValueChange`.
+
+### 2. Transaction Panel (`CartSidebar`)
+* Positioned on the right side of the cashier screen for monitoring ongoing orders.
+* Customer details form (customer name, dining type *Dine in* / *Take away*, and table assignment).
+* Independent scrollable cart list with quantity modifiers (`+` / `-`), order notes, and price totals.
+
+### 3. Transaction History (`/history`)
+* A minimal card-styled order history table.
+* **Sticky Column Headers:** Column labels (*Invoice, Date & Time, Customer, Payment, Total*) remain pinned to the top while transaction rows scroll underneath.
+* Clear visual status indicators (green dot for *Completed*, red dot for *Refunded*).
+* Prepared with pagination footer controls at the bottom of the table.
 
 ---
 
 ## Tech Stack
 
 * **Framework:** Next.js (App Router), React 19
-* **Bahasa:** TypeScript
+* **Language:** TypeScript
 * **Styling:** Tailwind CSS
-* **Komponen UI:** Base UI / Shadcn UI
-* **Ikon:** Lucide Icons
+* **UI Components:** Base UI / Shadcn UI
+* **Icons:** Lucide Icons
 
 ---
 
-## Rencana Selanjutnya (Roadmap)
+## Next Steps (Roadmap)
 
-- [ ] Integrasi state management global (Zustand) untuk menghubungkan aksi *Add to Cart* dari katalog langsung ke `CartSidebar`.
-- [ ] Panel rincian struk belanja (*read-only receipt*) di sisi kanan halaman riwayat.
-- [ ] Integrasi ke API backend dan database riil.
+- [ ] Global state management integration (Zustand) to bridge the *Add to Cart* catalog action directly with `CartSidebar`.
+- [ ] Read-only order receipt panel on the right side of the `/history` page.
+- [ ] Backend API and database integration.
 
 ---
 
-## Cara Menjalankan Proyek
+## Getting Started
 
 ```bash
-# 1. Install dependensi
+# 1. Install dependencies
 pnpm install
 
-# 2. Jalankan server lokal
+# 2. Run local development server
 pnpm dev
 ```
+
+Open [http://localhost:3000/product](http://localhost:3000/product) in your browser to view the application.
