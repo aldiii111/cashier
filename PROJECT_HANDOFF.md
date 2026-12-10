@@ -62,14 +62,17 @@ mentor di Antigravity.
   - `pnpm lint` lolos. Diff 2 file.
 
 ## Sedang jalan
-- Tidak ada tugas UI berjalan. Siap Task UI 5 (wiring cart).
+- Tidak ada tugas UI berjalan. Task UI 5 (wiring cart) DITUNDA — melebar
+  ke state management (lihat keputusan).
 
 ## Keputusan penting
 - Agent Herdr hanya pekerja UI, Aldi PM dan reviewer.
 - Backend/data: agent mentor, Aldi yang menulis kode.
 - Reusable component terima props, tidak fetch data sendiri.
 - Data dummy per fitur di `data.ts`; nanti diganti query saat backend ada.
-- Add to Cart perlu state/hook cart global, tapi itu task terpisah.
+- Task UI 5 (wiring Add to Cart -> CartSidebar) = ranah state management,
+  bukan presentational UI. Ditunda sampai `pnpm build` hijau. Batas:
+  boleh client-side UI state (in-memory), dilarang bisnis logic/API/persist.
 - SearchBar naik ke `src/components/SearchBar.tsx` (PascalCase, ikut pola
   `components/navbar`) — opsi A1: pindah MURNI, API `onChange`/`onValueChange`
   tidak diubah. Buang `onChange` nanti di task terpisah.
@@ -77,21 +80,22 @@ mentor di Antigravity.
 - Filter logic di page TIDAK dipindah selama backend belum ada.
 
 ## Blocker / pertanyaan
-- `pnpm build` gagal: `src/components/ui/sonner.tsx` import
-  `next-themes` dan `sonner` yang tidak ada di `package.json`/`node_modules`.
-  Error sudah ada di commit `4af3213`. Perlu task terpisah
-  (install dependency atau hapus/ganti `sonner.tsx`).
+- Selesai: `sonner.tsx` dihapus (tidak dipakai di mana pun). `pnpm build`
+  sekarang hijau.
+- Task berikutnya: task terpisah buang prop `onChange` SearchBar.
 
 ## Langkah berikut
-1. Task UI 5: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
-2. Task terpisah: perbaiki `sonner.tsx` / dependency agar `pnpm build` lolos.
-3. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
+1. Commit hapus `sonner.tsx` + tugas UI 4.
+2. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
+3. Task UI 5: wiring Add to Cart -> CartSidebar (state management) — tunggu
+   keputusan Aldi.
 
 ## Verifikasi
 - `pnpm lint`: lolos.
-- `pnpm build`: gagal di type-check `sonner.tsx` (pre-existing).
+- `pnpm build`: HIJAU (setelah `sonner.tsx` dihapus).
 - Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff` (tugas UI 4): 2 file kode, belum commit. Commit terakhir `1d9ba7c` (SearchBar).
+- `git diff` (tugas UI 4 + hapus sonner): 3 file kode, belum commit.
+  Commit terakhir `1d9ba7c` (SearchBar).
 
 ## Jangan sentuh
 - Backend, business logic, API, database dalam tugas UI.
