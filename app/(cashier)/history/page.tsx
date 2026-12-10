@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SearchBar } from "@/src/features/product";
+import SearchBar from "@/src/components/SearchBar";
 import {
   HistoryItem,
   HistoryList,

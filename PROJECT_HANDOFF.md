@@ -22,14 +22,39 @@ mentor di Antigravity.
     sekarang import dari `data.ts`.
   - `pnpm lint` lolos. Array terbukti identik dengan HEAD.
   - Build gagal karena isu lama `sonner.tsx`, bukan dari tugas ini.
-- Tugas UI 2: pindah data dummy cart ke `data.ts` — SELESAI
+- Tugas UI 2: pindah data dummy cart ke `data.ts` — SELESAI (commit 33458c0)
   - `src/features/cart/data.ts` (baru) — `DUMMY_CART_ITEMS` (5 item).
   - `src/features/cart/components/CartSidebar.tsx` import dari `../data`,
     array lokal (63 baris) dihapus.
   - `pnpm lint` lolos. Array identik dengan HEAD.
+- Brainstorm sisa campur logic/data — status per temuan:
+  - `CATEGORIES` di `product/page.tsx:13-22` — data domain, pindah ke
+    `product/data.ts` di task berikutnya. "Show all" tetap di UI.
+  - filter product `product/page.tsx:28-37` dan filter history
+    `history/page.tsx:17-28` — UI logic, semantik beda. TUNGGU query param/backend.
+  - default hardcoded `"order-1"`, `totalPages={1}` (history/page.tsx:14,51),
+    `"Dine in"`/`"Table 06"` (CustomerInfo.tsx:41,59), `total=0`
+    (PriceBreakdown.tsx:5) — TUNGGU state cart hook / data asli.
+  - format uang duplikat (CardProduct.tsx:70 vs CartItem.tsx:96,
+    HistoryItem.tsx:71, PriceBreakdown.tsx:10) — JANGAN disatukan; aturan
+    desimal beda dan menyatukan mengubah tampilan.
+  - `CardList.tsx:9` vs `HistoryList.tsx:11` empty-state kembar — opsional,
+    bukan sekarang.
+  - `Navbar.tsx:12-25` daftar nav — biarkan.
+  - SearchBar dipakai lintas fitur: `history/page.tsx:4` import dari
+    `@/src/features/product` — pelanggaran arah dependensi, harus naik ke
+    `src/components/`.
+
+- Tugas UI 3: naikkan SearchBar ke shared component — SELESAI
+  - `src/components/SearchBar.tsx` (baru), isi byte-identik dengan file lama.
+  - `src/features/product/components/SearchBar.tsx` dihapus.
+  - `src/features/product/index.ts` tidak lagi export SearchBar.
+  - `product/page.tsx:10` dan `history/page.tsx:4` import default dari
+    `@/src/components/SearchBar`.
+  - `pnpm lint` lolos. Dependensi history -> product hilang.
 
 ## Sedang jalan
-- Menunggu commit tugas cart data.ts oleh Aldi.
+- Tidak ada tugas UI berjalan. Siap Task UI 4 (`CATEGORIES`).
 
 ## Keputusan penting
 - Agent Herdr hanya pekerja UI, Aldi PM dan reviewer.
@@ -37,25 +62,29 @@ mentor di Antigravity.
 - Reusable component terima props, tidak fetch data sendiri.
 - Data dummy per fitur di `data.ts`; nanti diganti query saat backend ada.
 - Add to Cart perlu state/hook cart global, tapi itu task terpisah.
+- SearchBar naik ke `src/components/SearchBar.tsx` (PascalCase, ikut pola
+  `components/navbar`) — opsi A1: pindah MURNI, API `onChange`/`onValueChange`
+  tidak diubah. Buang `onChange` nanti di task terpisah.
+- `CATEGORIES` tidak digabung ke task SearchBar; task terpisah setelahnya.
+- Filter logic di page TIDAK dipindah selama backend belum ada.
 
 ## Blocker / pertanyaan
 - `pnpm build` gagal: `src/components/ui/sonner.tsx` import
   `next-themes` dan `sonner` yang tidak ada di `package.json`/`node_modules`.
   Error sudah ada di commit `4af3213`. Perlu task terpisah
   (install dependency atau hapus/ganti `sonner.tsx`).
-- Task berikutnya: pindahkan `SearchBar` ke `src/components/`
-  (dipakai lintas fitur) atau wiring Add to Cart. Rekomendasi: SearchBar dulu.
 
 ## Langkah berikut
-1. Commit tugas cart data.ts. - menunggu Aldi
-2. Task UI 3: pindahkan SearchBar ke `src/components/`.
-3. Task UI 4: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
+1. Task UI 4: pindahkan `CATEGORIES` ke `product/data.ts`.
+2. Task UI 5: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
+3. Task terpisah: perbaiki `sonner.tsx` / dependency agar `pnpm build` lolos.
+4. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
 
 ## Verifikasi
 - `pnpm lint`: lolos.
 - `pnpm build`: gagal di type-check `sonner.tsx` (pre-existing).
 - Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff`: CartSidebar.tsx (1 file) + src/features/cart/data.ts baru.
+- `git diff` (tugas UI 3): 5 file kode, belum commit. Commit terakhir `33458c0`.
 
 ## Jangan sentuh
 - Backend, business logic, API, database dalam tugas UI.

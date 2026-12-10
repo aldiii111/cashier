@@ -6,8 +6,8 @@ import {
   CardList,
   CardProduct,
   FilterBadge,
-  SearchBar,
 } from "@/src/features/product";
+import SearchBar from "@/src/components/SearchBar";
 import { DUMMY_DISHES } from "@/src/features/product/data";
 
 const CATEGORIES = [
