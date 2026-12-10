@@ -61,6 +61,11 @@ mentor di Antigravity.
     dengan HEAD (8 badge, urutan sama).
   - `pnpm lint` lolos. Diff 2 file.
 
+- Task terpisah: buang prop `onChange` SearchBar — SELESAI
+  - `src/components/SearchBar.tsx` hanya punya `value` + `onValueChange`;
+    `onChange` dibuang dari props dan interface (Omit `onChange` + `value`).
+  - `pnpm lint` + `pnpm build` hijau. Diff 1 file; perilaku ketik/clear sama.
+
 ## Sedang jalan
 - Tidak ada tugas UI berjalan. Task UI 5 (wiring cart) DITUNDA — melebar
   ke state management (lihat keputusan).
@@ -74,28 +79,28 @@ mentor di Antigravity.
   bukan presentational UI. Ditunda sampai `pnpm build` hijau. Batas:
   boleh client-side UI state (in-memory), dilarang bisnis logic/API/persist.
 - SearchBar naik ke `src/components/SearchBar.tsx` (PascalCase, ikut pola
-  `components/navbar`) — opsi A1: pindah MURNI, API `onChange`/`onValueChange`
-  tidak diubah. Buang `onChange` nanti di task terpisah.
+  `components/navbar`). API sekarang `value` + `onValueChange` saja;
+  `onChange` sudah dibuang (tidak ada pemakai).
 - `CATEGORIES` tidak digabung ke task SearchBar; task terpisah setelahnya.
 - Filter logic di page TIDAK dipindah selama backend belum ada.
 
 ## Blocker / pertanyaan
-- Selesai: `sonner.tsx` dihapus (tidak dipakai di mana pun). `pnpm build`
-  sekarang hijau.
-- Task berikutnya: task terpisah buang prop `onChange` SearchBar.
+- Tidak ada blocker teknis. `pnpm build` hijau setelah `sonner.tsx` dihapus.
+- Task UI 5 (wiring cart) menunggu keputusan Aldi: dikerjakan atau ditunda.
 
 ## Langkah berikut
-1. Commit hapus `sonner.tsx` + tugas UI 4.
-2. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
-3. Task UI 5: wiring Add to Cart -> CartSidebar (state management) — tunggu
+1. Commit buang `onChange` SearchBar.
+2. Task UI 5: wiring Add to Cart -> CartSidebar (state management) — tunggu
    keputusan Aldi.
+3. Kandidat kecil lain (opsional): hapus `queries.ts` kosong di
+   product/history, atau satukan empty-state `CardList`/`HistoryList`.
 
 ## Verifikasi
 - `pnpm lint`: lolos.
-- `pnpm build`: HIJAU (setelah `sonner.tsx` dihapus).
+- `pnpm build`: HIJAU.
 - Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff` (tugas UI 4 + hapus sonner): 3 file kode, belum commit.
-  Commit terakhir `1d9ba7c` (SearchBar).
+- `git diff` (onChange SearchBar): 1 file kode, belum commit.
+  Commit terakhir `aae117a`.
 
 ## Jangan sentuh
 - Backend, business logic, API, database dalam tugas UI.

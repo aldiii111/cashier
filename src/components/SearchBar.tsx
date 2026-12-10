@@ -6,30 +6,19 @@ import { Input } from "@/src/components/ui/input";
 import { cn } from "@/src/lib/utils";
 
 interface SearchBarProps
-  extends Omit<React.ComponentProps<"input">, "onChange"> {
+  extends Omit<React.ComponentProps<"input">, "onChange" | "value"> {
   value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onValueChange?: (value: string) => void;
   className?: string;
 }
 
 function SearchBar({
   value,
-  onChange,
   onValueChange,
   placeholder = "Search...",
   className,
   ...props
 }: SearchBarProps) {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onChange?.(e);
-    onValueChange?.(e.target.value);
-  };
-
-  const handleClear = () => {
-    onValueChange?.("");
-  };
-
   return (
     <div
       className={cn(
@@ -41,7 +30,7 @@ function SearchBar({
       <Input
         type="text"
         value={value}
-        onChange={handleChange}
+        onChange={(e) => onValueChange?.(e.target.value)}
         placeholder={placeholder}
         className="h-5.5 w-full border-0 bg-transparent p-0 text-xs sm:text-[13px] font-medium text-foreground placeholder:text-muted-foreground shadow-none focus-visible:ring-0 outline-none md:text-[13px]"
         {...props}
@@ -49,7 +38,7 @@ function SearchBar({
       {value && onValueChange && (
         <button
           type="button"
-          onClick={handleClear}
+          onClick={() => onValueChange?.("")}
           className="size-4 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
         >
           <X className="size-3" />
