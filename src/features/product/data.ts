@@ -1,5 +1,16 @@
 import type { Dish } from "@/src/types";
 
+// "Show all" adalah sentinel UI, bukan kategori produk.
+export const CATEGORIES = [
+  "Nourish Bowls",
+  "Yogurt Bowls",
+  "Handhelds & Wraps",
+  "Small Bites & Sides",
+  "Desserts",
+  "Signature Coffee",
+  "Bundles",
+];
+
 // ponytail: dummy sampai API siap; ganti dengan query di product/queries.ts.
 export const DUMMY_DISHES: Dish[] = [
   {

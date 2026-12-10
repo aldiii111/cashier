@@ -53,8 +53,16 @@ mentor di Antigravity.
     `@/src/components/SearchBar`.
   - `pnpm lint` lolos. Dependensi history -> product hilang.
 
+- Tugas UI 4: pindah `CATEGORIES` ke `product/data.ts` — SELESAI
+  - `src/features/product/data.ts` export `CATEGORIES` (7 kategori, tanpa
+    "Show all").
+  - `product/page.tsx:13` `SHOW_ALL` tetap di UI sebagai sentinel;
+    render `[SHOW_ALL, ...CATEGORIES]`. List render terbukti identik
+    dengan HEAD (8 badge, urutan sama).
+  - `pnpm lint` lolos. Diff 2 file.
+
 ## Sedang jalan
-- Tidak ada tugas UI berjalan. Siap Task UI 4 (`CATEGORIES`).
+- Tidak ada tugas UI berjalan. Siap Task UI 5 (wiring cart).
 
 ## Keputusan penting
 - Agent Herdr hanya pekerja UI, Aldi PM dan reviewer.
@@ -75,16 +83,15 @@ mentor di Antigravity.
   (install dependency atau hapus/ganti `sonner.tsx`).
 
 ## Langkah berikut
-1. Task UI 4: pindahkan `CATEGORIES` ke `product/data.ts`.
-2. Task UI 5: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
-3. Task terpisah: perbaiki `sonner.tsx` / dependency agar `pnpm build` lolos.
-4. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
+1. Task UI 5: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
+2. Task terpisah: perbaiki `sonner.tsx` / dependency agar `pnpm build` lolos.
+3. Task terpisah: buang prop `onChange` SearchBar yang tidak dipakai.
 
 ## Verifikasi
 - `pnpm lint`: lolos.
 - `pnpm build`: gagal di type-check `sonner.tsx` (pre-existing).
 - Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff` (tugas UI 3): 5 file kode, belum commit. Commit terakhir `33458c0`.
+- `git diff` (tugas UI 4): 2 file kode, belum commit. Commit terakhir `1d9ba7c` (SearchBar).
 
 ## Jangan sentuh
 - Backend, business logic, API, database dalam tugas UI.

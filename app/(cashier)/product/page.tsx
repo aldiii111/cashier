@@ -8,27 +8,18 @@ import {
   FilterBadge,
 } from "@/src/features/product";
 import SearchBar from "@/src/components/SearchBar";
-import { DUMMY_DISHES } from "@/src/features/product/data";
+import { CATEGORIES, DUMMY_DISHES } from "@/src/features/product/data";
 
-const CATEGORIES = [
-  "Show all",
-  "Nourish Bowls",
-  "Yogurt Bowls",
-  "Handhelds & Wraps",
-  "Small Bites & Sides",
-  "Desserts",
-  "Signature Coffee",
-  "Bundles",
-];
+const SHOW_ALL = "Show all";
 
 export default function ProductPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Show all");
+  const [selectedCategory, setSelectedCategory] = useState(SHOW_ALL);
 
   const filteredDishes = useMemo(() => {
     return DUMMY_DISHES.filter((dish) => {
       const matchesCategory =
-        selectedCategory === "Show all" || dish.category === selectedCategory;
+        selectedCategory === SHOW_ALL || dish.category === selectedCategory;
       const matchesSearch = dish.name
         .toLowerCase()
         .includes(searchQuery.trim().toLowerCase());
@@ -53,7 +44,7 @@ export default function ProductPage() {
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0">
-        {CATEGORIES.map((category) => (
+        {[SHOW_ALL, ...CATEGORIES].map((category) => (
           <FilterBadge
             key={category}
             label={category}
