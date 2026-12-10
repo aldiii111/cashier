@@ -22,9 +22,14 @@ mentor di Antigravity.
     sekarang import dari `data.ts`.
   - `pnpm lint` lolos. Array terbukti identik dengan HEAD.
   - Build gagal karena isu lama `sonner.tsx`, bukan dari tugas ini.
+- Tugas UI 2: pindah data dummy cart ke `data.ts` — SELESAI
+  - `src/features/cart/data.ts` (baru) — `DUMMY_CART_ITEMS` (5 item).
+  - `src/features/cart/components/CartSidebar.tsx` import dari `../data`,
+    array lokal (63 baris) dihapus.
+  - `pnpm lint` lolos. Array identik dengan HEAD.
 
 ## Sedang jalan
-- Menunggu commit tugas data.ts oleh Aldi.
+- Menunggu commit tugas cart data.ts oleh Aldi.
 
 ## Keputusan penting
 - Agent Herdr hanya pekerja UI, Aldi PM dan reviewer.
@@ -42,15 +47,15 @@ mentor di Antigravity.
   (dipakai lintas fitur) atau wiring Add to Cart. Rekomendasi: SearchBar dulu.
 
 ## Langkah berikut
-1. Commit hasil tugas data.ts. - menunggu Aldi
-2. Task UI 2: pindahkan SearchBar ke `src/components/`.
-3. Task UI 3: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
+1. Commit tugas cart data.ts. - menunggu Aldi
+2. Task UI 3: pindahkan SearchBar ke `src/components/`.
+3. Task UI 4: wiring Add to Cart -> CartSidebar via hook cart di fitur cart.
 
 ## Verifikasi
 - `pnpm lint`: lolos.
 - `pnpm build`: gagal di type-check `sonner.tsx` (pre-existing).
 - Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff`: hanya 2 page berubah + 2 file data.ts baru.
+- `git diff`: CartSidebar.tsx (1 file) + src/features/cart/data.ts baru.
 
 ## Jangan sentuh
 - Backend, business logic, API, database dalam tugas UI.

@@ -6,70 +6,8 @@ import CustomerInfo from "./CustomerInfo";
 import PriceBreakdown from "./PriceBreakdown";
 import ProcessButton from "./ProcessButton";
 import { Separator } from "@/src/components/ui/separator";
-import type { CartItem as CartItemType } from "../types";
+import { DUMMY_CART_ITEMS } from "../data";
 
-const DUMMY_CART_ITEMS: CartItemType[] = [
-  {
-    dish: {
-      id: "dish-1",
-      name: "Zesty Salmon Bowl",
-      price: 14.5,
-      category: "Main Dish",
-      stock: "Available",
-      image: "/1.webp",
-    },
-    quantity: 1,
-    notes: "No Tomato · Extra Mayo",
-  },
-  {
-    dish: {
-      id: "dish-2",
-      name: "Zesty Salmon Bowl",
-      price: 14.5,
-      category: "Main Dish",
-      stock: "Available",
-      image: "/1.webp",
-    },
-    quantity: 1,
-    notes: "No Tomato · Extra Mayo",
-  },
-  {
-    dish: {
-      id: "dish-3",
-      name: "Zesty Salmon Bowl",
-      price: 14.5,
-      category: "Main Dish",
-      stock: "Available",
-      image: "/1.webp",
-    },
-    quantity: 1,
-    notes: "No Tomato · Extra Mayo",
-  },
-  {
-    dish: {
-      id: "dish-4",
-      name: "Zesty Salmon Bowl",
-      price: 14.5,
-      category: "Main Dish",
-      stock: "Available",
-      image: "/1.webp",
-    },
-    quantity: 1,
-    notes: "No Tomato · Extra Mayo",
-  },
-  {
-    dish: {
-      id: "dish-5",
-      name: "Zesty Salmon Bowl",
-      price: 14.5,
-      category: "Main Dish",
-      stock: "Available",
-      image: "/1.webp",
-    },
-    quantity: 1,
-    notes: "No Tomato · Extra Mayo",
-  },
-];
 
 function CartSidebar() {
   return (
