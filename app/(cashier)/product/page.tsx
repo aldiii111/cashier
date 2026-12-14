@@ -31,9 +31,9 @@ export default function ProductPage() {
     <div className="flex flex-1 flex-col gap-2 sm:gap-2.5 min-h-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shrink-0 p-0.5">
         <div>
-          <h2 className="text-md font-semibold">
+          <h1 className="font-heading text-h3 font-medium tracking-tight">
             Product
-          </h2>
+          </h1>
         </div>
 
         <SearchBar
@@ -57,8 +57,8 @@ export default function ProductPage() {
       <div className="flex-1 min-h-0 overflow-hidden -mr-2.5 sm:-mr-3 pr-1">
         <ScrollArea className="h-full overscroll-contain">
           <CardList isEmpty={filteredDishes.length === 0}>
-            {filteredDishes.map((dish) => (
-              <CardProduct key={dish.id} dish={dish} />
+            {filteredDishes.map((dish, index) => (
+              <CardProduct key={dish.id} dish={dish} priority={index === 0} />
             ))}
           </CardList>
         </ScrollArea>

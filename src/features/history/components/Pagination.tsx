@@ -19,7 +19,7 @@ function Pagination({
   return (
     <div
       className={cn(
-        "flex items-center justify-between px-4 py-2 border-t border-border/40 bg-card text-xs text-muted-foreground shrink-0 select-none",
+        "flex h-12 shrink-0 select-none items-center justify-between border-t border-border bg-card px-4 text-label text-muted-foreground",
         className
       )}
     >
@@ -32,9 +32,10 @@ function Pagination({
           type="button"
           onClick={() => onPageChange?.(Math.max(currentPage - 1, 1))}
           disabled={currentPage <= 1}
-          className="size-7 rounded-lg border border-border/40 flex items-center justify-center text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          aria-label="Previous page"
+          className="relative flex size-8 items-center justify-center rounded-sm text-foreground transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:bg-muted before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-[''] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <ChevronLeft className="size-3.5" />
+          <ChevronLeft className="size-4" aria-hidden="true" />
         </button>
 
         {pages.map((p) => (
@@ -43,11 +44,12 @@ function Pagination({
             type="button"
             onClick={() => onPageChange?.(p)}
             className={cn(
-              "size-7 rounded-lg text-xs font-medium transition-colors cursor-pointer",
+              "relative size-8 rounded-sm text-label font-medium transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
               p === currentPage
-                ? "bg-primary text-primary-foreground font-semibold"
-                : "border border-border/40 hover:bg-muted text-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "hover:bg-muted text-foreground"
             )}
+            aria-current={p === currentPage ? "page" : undefined}
           >
             {p}
           </button>
@@ -57,9 +59,10 @@ function Pagination({
           type="button"
           onClick={() => onPageChange?.(Math.min(currentPage + 1, totalPages))}
           disabled={currentPage >= totalPages}
-          className="size-7 rounded-lg border border-border/40 flex items-center justify-center text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          aria-label="Next page"
+          className="relative flex size-8 items-center justify-center rounded-sm text-foreground transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:bg-muted before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-[''] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-4" aria-hidden="true" />
         </button>
       </div>
     </div>

@@ -1,6 +1,9 @@
 import { cn } from "@/src/lib/utils";
 import type { Order } from "@/src/types";
 
+export const HISTORY_GRID =
+  "grid items-center px-4 grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 @min-[30rem]:grid-cols-[7rem_9rem_minmax(0,1fr)_6rem_6rem] @min-[30rem]:gap-x-4";
+
 interface HistoryItemProps {
   order: Order;
   isSelected?: boolean;
@@ -16,61 +19,66 @@ function HistoryItem({
 }: HistoryItemProps) {
   const isCompleted = order.status === "Completed";
 
-  return (
-    <div
-      onClick={() => onSelect?.(order)}
-      className={cn(
-        "grid grid-cols-5 items-center px-4 py-3 text-xs sm:text-[13px] border-b border-border/40 last:border-b-0 transition-colors select-none cursor-pointer",
-        isSelected
-          ? "bg-muted/70 font-medium"
-          : "hover:bg-muted/30 text-foreground",
-        className
-      )}
-    >
-      <div className="flex flex-col gap-0.5">
-        <span className="font-semibold text-foreground truncate">
-          #{order.invoiceNum}
-        </span>
-        <div className="flex items-center gap-1.5">
-          <span
-            className={cn(
-              "size-1.5 rounded-full shrink-0",
-              isCompleted ? "bg-emerald-800" : "bg-red-800"
-            )}
-          />
-          <span
-            className={cn(
-              "text-[11px]",
-              isCompleted ? "text-emerald-800 dark:text-emerald-600" : "text-red-800"
-            )}
-          >
-            {order.status}
-          </span>
-        </div>
-      </div>
+  const cells = (
+    <>
+      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-1.5 @min-[30rem]:col-auto @min-[30rem]:row-auto">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "size-1.5 shrink-0 rounded-full",
+            isCompleted
+              ? "bg-success"
+              : "border-[1.5px] border-destructive bg-transparent"
+          )}
+        />
+        <span className="truncate font-medium">#{order.invoiceNum}</span>
+        <span className="sr-only">{order.status}</span>
+      </span>
 
-      <div className="text-muted-foreground text-xs">
+      <span className="col-start-1 row-start-3 truncate text-muted-foreground @min-[30rem]:col-auto @min-[30rem]:row-auto">
         {order.createdAt}
-      </div>
+      </span>
 
-      <div className="flex flex-col gap-0.5 min-w-0 pr-2">
-        <span className="font-medium text-foreground truncate">
-          {order.customerName}
-        </span>
-        <span className="text-[11px] text-muted-foreground truncate">
+      <span className="col-span-2 row-start-2 flex min-w-0 items-baseline gap-1.5 @min-[30rem]:col-auto @min-[30rem]:row-auto">
+        <span className="truncate font-medium">{order.customerName}</span>
+        <span className="truncate text-muted-foreground">
           {order.orderType}
           {order.tableNumber ? ` · ${order.tableNumber}` : ""}
         </span>
-      </div>
+      </span>
 
-      <div className="font-medium text-foreground">
+      <span className="col-start-2 row-start-3 truncate text-right @min-[30rem]:col-auto @min-[30rem]:row-auto @min-[30rem]:text-left">
         {order.payment}
-      </div>
+      </span>
 
-      <div className="text-right font-bold text-foreground pr-2">
+      <span className="col-start-2 row-start-1 truncate text-right font-medium tabular-nums @min-[30rem]:col-auto @min-[30rem]:row-auto">
         ${order.total.toFixed(2)}
-      </div>
-    </div>
+      </span>
+    </>
+  );
+
+  const rowClass = cn(
+    HISTORY_GRID,
+    "min-h-12 border-b border-border py-2 text-label tabular-nums transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] last:border-b-0 @min-[30rem]:py-0",
+    isSelected
+      ? "bg-accent text-accent-foreground"
+      : "text-foreground hover:bg-muted",
+    className
+  );
+
+  if (!onSelect) {
+    return <div className={rowClass}>{cells}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(order)}
+      aria-pressed={isSelected}
+      className={cn(rowClass, "w-full text-left")}
+    >
+      {cells}
+    </button>
   );
 }
 

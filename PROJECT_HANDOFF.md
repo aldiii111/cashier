@@ -1,107 +1,251 @@
-# Handoff — Kasir — diperbarui 2026-12-10
+# Handoff Project Kasir (POS)
 
-## Tujuan sekarang
-Praktik Herdr sebagai PM hanya untuk UI, reusable component,
-one feature per folder, dan UI yang siap menerima data.
-Backend dan business logic dipelajari dengan agent sebagai
-mentor di Antigravity.
+Ditulis ulang 2026-12-13. Versi sebelumnya 2026-12-12.
 
-## Selesai
-- Audit UI read-only 5 poin dengan bukti file — hasil:
-  - struktur: 5 fitur (product, cart, history, auth, payment) + barrel,
-    `components/ui` 22 file, `components/navbar`.
-  - reusable: SearchBar, FilterBadge, Pagination, CartItem, HistoryItem,
-    HistoryList/CardList, seluruh `components/ui`.
-  - masih campur data/logic: page product & history (data dummy di page),
-    CartSidebar (dummy cart), CustomerInfo (default hardcoded), Navbar (nav list).
-  - Add to Cart -> CartSidebar: BELUM nyambung. `CardProduct` punya
-    `onAddToCart?` tapi tidak dioper; tidak ada state cart sama sekali.
-- Tugas UI 1: pindah data dummy ke `data.ts` per fitur — SELESAI
-  - `src/features/product/data.ts` (baru), `src/features/history/data.ts` (baru)
-  - `app/(cashier)/product/page.tsx` dan `app/(cashier)/history/page.tsx`
-    sekarang import dari `data.ts`.
-  - `pnpm lint` lolos. Array terbukti identik dengan HEAD.
-  - Build gagal karena isu lama `sonner.tsx`, bukan dari tugas ini.
-- Tugas UI 2: pindah data dummy cart ke `data.ts` — SELESAI (commit 33458c0)
-  - `src/features/cart/data.ts` (baru) — `DUMMY_CART_ITEMS` (5 item).
-  - `src/features/cart/components/CartSidebar.tsx` import dari `../data`,
-    array lokal (63 baris) dihapus.
-  - `pnpm lint` lolos. Array identik dengan HEAD.
-- Brainstorm sisa campur logic/data — status per temuan:
-  - `CATEGORIES` di `product/page.tsx:13-22` — data domain, pindah ke
-    `product/data.ts` di task berikutnya. "Show all" tetap di UI.
-  - filter product `product/page.tsx:28-37` dan filter history
-    `history/page.tsx:17-28` — UI logic, semantik beda. TUNGGU query param/backend.
-  - default hardcoded `"order-1"`, `totalPages={1}` (history/page.tsx:14,51),
-    `"Dine in"`/`"Table 06"` (CustomerInfo.tsx:41,59), `total=0`
-    (PriceBreakdown.tsx:5) — TUNGGU state cart hook / data asli.
-  - format uang duplikat (CardProduct.tsx:70 vs CartItem.tsx:96,
-    HistoryItem.tsx:71, PriceBreakdown.tsx:10) — JANGAN disatukan; aturan
-    desimal beda dan menyatukan mengubah tampilan.
-  - `CardList.tsx:9` vs `HistoryList.tsx:11` empty-state kembar — opsional,
-    bukan sekarang.
-  - `Navbar.tsx:12-25` daftar nav — biarkan.
-  - SearchBar dipakai lintas fitur: `history/page.tsx:4` import dari
-    `@/src/features/product` — pelanggaran arah dependensi, harus naik ke
-    `src/components/`.
 
-- Tugas UI 3: naikkan SearchBar ke shared component — SELESAI
-  - `src/components/SearchBar.tsx` (baru), isi byte-identik dengan file lama.
-  - `src/features/product/components/SearchBar.tsx` dihapus.
-  - `src/features/product/index.ts` tidak lagi export SearchBar.
-  - `product/page.tsx:10` dan `history/page.tsx:4` import default dari
-    `@/src/components/SearchBar`.
-  - `pnpm lint` lolos. Dependensi history -> product hilang.
 
-- Tugas UI 4: pindah `CATEGORIES` ke `product/data.ts` — SELESAI
-  - `src/features/product/data.ts` export `CATEGORIES` (7 kategori, tanpa
-    "Show all").
-  - `product/page.tsx:13` `SHOW_ALL` tetap di UI sebagai sentinel;
-    render `[SHOW_ALL, ...CATEGORIES]`. List render terbukti identik
-    dengan HEAD (8 badge, urutan sama).
-  - `pnpm lint` lolos. Diff 2 file.
+## Baca ini dulu
 
-- Task terpisah: buang prop `onChange` SearchBar — SELESAI
-  - `src/components/SearchBar.tsx` hanya punya `value` + `onValueChange`;
-    `onChange` dibuang dari props dan interface (Omit `onChange` + `value`).
-  - `pnpm lint` + `pnpm build` hijau. Diff 1 file; perilaku ketik/clear sama.
+Dokumen ini untuk siapa pun, manusia atau agent, yang melanjutkan kerja di project ini. Semua isi di sini benar saat ditulis. Kalau dibaca beberapa hari kemudian, cek dulu keadaan aslinya dengan `git status` dan `git log`, karena bisa sudah berubah.
 
-## Sedang jalan
-- Tidak ada tugas UI berjalan. Task UI 5 (wiring cart) DITUNDA — melebar
-  ke state management (lihat keputusan).
+Project ini masih tahap **UI saja**. Backend, database, dan logika bisnis belum dikerjakan dan bukan bagian tugas UI.
 
-## Keputusan penting
-- Agent Herdr hanya pekerja UI, Aldi PM dan reviewer.
-- Backend/data: agent mentor, Aldi yang menulis kode.
-- Reusable component terima props, tidak fetch data sendiri.
-- Data dummy per fitur di `data.ts`; nanti diganti query saat backend ada.
-- Task UI 5 (wiring Add to Cart -> CartSidebar) = ranah state management,
-  bukan presentational UI. Ditunda sampai `pnpm build` hijau. Batas:
-  boleh client-side UI state (in-memory), dilarang bisnis logic/API/persist.
-- SearchBar naik ke `src/components/SearchBar.tsx` (PascalCase, ikut pola
-  `components/navbar`). API sekarang `value` + `onValueChange` saja;
-  `onChange` sudah dibuang (tidak ada pemakai).
-- `CATEGORIES` tidak digabung ke task SearchBar; task terpisah setelahnya.
-- Filter logic di page TIDAK dipindah selama backend belum ada.
 
-## Blocker / pertanyaan
-- Tidak ada blocker teknis. `pnpm build` hijau setelah `sonner.tsx` dihapus.
-- Task UI 5 (wiring cart) menunggu keputusan Aldi: dikerjakan atau ditunda.
 
-## Langkah berikut
-1. Commit buang `onChange` SearchBar.
-2. Task UI 5: wiring Add to Cart -> CartSidebar (state management) — tunggu
-   keputusan Aldi.
-3. Kandidat kecil lain (opsional): hapus `queries.ts` kosong di
-   product/history, atau satukan empty-state `CardList`/`HistoryList`.
+## Status sekarang (ringkas)
 
-## Verifikasi
-- `pnpm lint`: lolos.
-- `pnpm build`: HIJAU.
-- Script package.json: dev, build, start, lint. Tidak ada test.
-- `git diff` (onChange SearchBar): 1 file kode, belum commit.
-  Commit terakhir `aae117a`.
+- Commit terakhir: `98dd292`.
 
-## Jangan sentuh
-- Backend, business logic, API, database dalam tugas UI.
-- .env, token, password, kunci SSH.
+- 39 file sudah diubah tapi belum di-commit, semuanya bagian refactor tampilan "Minimalistic".
+
+- Satu folder baru belum masuk git: `anti-slop/`, isinya laporan audit.
+
+- `pnpm run lint` bersih (exit 0).
+
+- `pnpm run build` sukses (exit 0), 10 halaman jadi.
+
+- Semua halaman membalas HTTP 200.
+
+- Halaman `/product` dan `/history` tidak melebar ke samping di layar 375px.
+
+
+
+## Tujuan project
+
+Latihan memakai agent sebagai pekerja UI, dengan Aldi sebagai PM dan reviewer. Yang dilatih: UI, komponen yang bisa dipakai ulang, satu fitur satu folder, dan UI yang siap menerima data asli.
+
+Backend dan logika bisnis dipelajari terpisah, agent sebagai mentor, dan Aldi yang menulis kodenya.
+
+
+
+## Aturan kerja
+
+- Agent hanya mengerjakan UI. Backend, API, database, dan logika bisnis tidak disentuh dalam tugas UI.
+
+- Komponen yang bisa dipakai ulang hanya menerima data lewat props. Dia tidak mengambil data sendiri.
+
+- Data contoh disimpan di `data.ts` per fitur, nanti diganti query saat backend ada.
+
+- `.env`, token, password, dan kunci SSH tidak dibaca dan tidak diubah.
+
+- File `design.md` tidak boleh di-commit dan tidak boleh dibagikan, karena lisensinya (Foldline). Yang masuk repo hanya hasil ekstraknya, yaitu token di `app/globals.css`.
+
+
+
+## Struktur folder
+
+- `app/` berisi halaman. `(cashier)` untuk product dan history, `(auth)` untuk login dan signup, `(admin)` untuk dashboard, products, staff, histories.
+
+- `src/features/` berisi 7 fitur: product, cart, history, auth, payment, dashboard, staff. Tiga terakhir foldernya masih kosong.
+
+- `src/components/ui/` berisi 22 komponen dasar (button, input, card, select, dan lain-lain).
+
+- `src/components/` berisi komponen bersama antar fitur: `SearchBar` dan `navbar/`.
+
+- Setiap fitur punya `components/`, `data.ts`, `types.ts`, dan `index.ts` (barrel, file yang mengumpulkan export).
+
+
+
+## Yang sudah selesai
+
+Tahap 1, merapikan struktur:
+
+- Data contoh di halaman product dan history dipindah ke `data.ts`.
+
+- Data contoh keranjang dipindah ke `src/features/cart/data.ts`, berisi `DUMMY_CART_ITEMS` (5 item).
+
+- `SearchBar` dinaikkan ke `src/components/SearchBar.tsx`, supaya fitur history tidak lagi mengimpor dari fitur product.
+
+- Daftar kategori produk dipindah ke `product/data.ts`. Teks "Show all" tetap di halaman karena itu penanda UI, bukan data.
+
+- Prop `onChange` di `SearchBar` dibuang. Sekarang hanya `value` dan `onValueChange`.
+
+
+
+Tahap 2, refactor tampilan "Minimalistic":
+
+- Token warna, ukuran huruf, radius, bayangan, dan durasi animasi diekstrak dari `design.md` ke `app/globals.css`. Hasilnya, tema bisa diganti cukup dengan mengubah file itu.
+
+- Radius memakai satu sumber, `--radius: 16px`, lalu diturunkan menjadi 10 / 16 / 24 / 28 px sesuai DESIGN.md.
+
+- Font memakai Inter untuk teks dan judul. Font mono memakai font sistem karena JetBrains Mono gagal diunduh saat build.
+
+- Efek kaca (blur) hanya dipakai di navbar.
+
+- Token mode gelap sudah lengkap, tetapi tombol pengubah tema belum dibuat.
+
+- Aturan animasi untuk pengguna yang memintanya dikurangi (`prefers-reduced-motion`) sudah ada.
+
+
+
+Tahap 3, audit:
+
+- `anti-slop/audit-001-2026-12-11.md` berisi 17 temuan, status gate masih gagal.
+
+- `anti-slop/audit-002-2026-12-11.md` berisi 22 temuan, termasuk masukan dari skill apple-design.
+
+- Audit terbaru dijalankan sambil langsung memperbaiki (mode "during"). Hasilnya ada di bagian berikut.
+
+
+
+## Perbaikan terakhir (antislop, 2026-12-13)
+
+Dijalankan dengan skill `antislop`, `antislop-ui`, `antislop-human`, `antislop-code`, dan `antislop-layoutmobile`.
+
+Semua poin di bawah sudah dikerjakan dan dicek ulang.
+
+
+
+Bug yang membuat tampilan salah:
+
+- Tulisan di tombol "Process Order" tidak terlihat, hitam di atas hitam. Penyebabnya, alat penggabung class bernama `cn` mengira `text-label` adalah nama warna, jadi warna putih tombol ikut terhapus. Perbaikan: `src/lib/utils.ts` sekarang memakai `cn` buatan sendiri yang tahu `text-label`, `text-small`, dan kawan-kawannya adalah ukuran huruf. Ke-21 file di `src/components/ui/` diarahkan ke file itu.
+
+- Judul memakai variabel font yang tidak pernah dibuat (`var(--font-display)`). Sekarang memakai `var(--font-heading)`, di `app/globals.css`.
+
+- Class `.no-scrollbar` dipakai di `app/(cashier)/product/page.tsx` tapi belum pernah ditulis di CSS, jadi tidak ada efeknya. Sekarang sudah didefinisikan di `app/globals.css`.
+
+- Tombol dasar memakai `outline-none`, yang mematikan penanda fokus untuk pengguna keyboard. Class itu dibuang dari `src/components/ui/button.tsx`.
+
+
+
+Keterbacaan dan kontras:
+
+- Garis tepi kolom isian terlalu pudar. Warna `--input` dinaikkan dari 0.14 ke 0.45, kontras 1.4:1 menjadi 3.3:1 (batas minimal 3:1 untuk batas komponen). Berlaku di mode terang dan gelap.
+
+- Saat kolom isian dipilih, penandanya terlalu samar. Sekarang garis tepi biru ditambah bayangan 1px penuh, di `src/components/ui/input.tsx`, `src/components/SearchBar.tsx`, dan `FIELD_SHELL` pada `src/features/cart/components/CustomerInfo.tsx`.
+
+- Semua pasangan warna teks dihitung ulang dengan rumus kontras WCAG. Hasilnya semua di atas 4.5:1.
+
+
+
+Keyboard dan pembaca layar:
+
+- Baris tabel history dulu hanya bisa diklik dengan mouse. Sekarang berupa `<button>` sungguhan, punya `aria-pressed`, dan bisa dicapai dengan tombol Tab. File: `src/features/history/components/HistoryItem.tsx`.
+
+- Tombol panah pagination tidak punya nama. Sekarang ada `aria-label="Previous page"` dan `"Next page"`, plus `aria-current` untuk halaman aktif. File: `src/features/history/components/Pagination.tsx`.
+
+- Label "Order Type" dan "Select Table" dulu hanya teks biasa. Sekarang memakai `<label for>` yang terhubung ke id pilihannya. File: `src/features/cart/components/CustomerInfo.tsx`.
+
+- Titik status di history dulu membedakan hanya lewat warna. Sekarang bentuknya juga berbeda: titik penuh untuk selesai, cincin untuk belum.
+
+- Ukuran sasaran sentuh dinaikkan ke 44px lewat lapisan tak terlihat, jadi tampilannya tetap kecil. Berlaku untuk `FilterBadge`, tombol "Add to Cart", tombol hapus di kotak pencarian, dan link navbar.
+
+- Urutan judul dirapikan. Judul halaman memakai `h1`, nama menu di keranjang memakai `h3`, supaya tidak ada tingkat judul yang melompat.
+
+
+
+Mobile:
+
+- Halaman kasir dulu memaksa tinggi layar penuh, jadi di ponsel isinya terpotong. Sekarang `min-h-dvh` di ponsel dan tetap `md:h-screen` di desktop. File: `app/(cashier)/layout.tsx`.
+
+- Tabel history punya 5 kolom kaku. Di kotak yang sempit, header tabel disembunyikan dan tiap baris disusun jadi 3 baris kecil: invoice dan total di atas, nama pelanggan di tengah, tanggal dan pembayaran di bawah. Pengaturannya memakai container query, artinya mengikuti lebar kotak tabel, bukan lebar layar. File: `src/features/history/components/HistoryItem.tsx` dan `HistoryList.tsx`.
+
+- Hasil ukur di lebar 375px: lebar halaman tetap 375, tidak ada geseran ke samping.
+
+
+
+Isi dan perilaku:
+
+- Total keranjang dulu selalu tampil $0.00 karena tidak dihitung. Sekarang dijumlahkan dari `DUMMY_CART_ITEMS`, di `src/features/cart/components/CartSidebar.tsx`.
+
+- Menu "Logout" dulu tidak melakukan apa-apa. Sekarang menuju `/login` lewat `Link`. File: `src/components/navbar/Profile.tsx`.
+
+- Gambar produk dulu semuanya dimuat langsung. Sekarang hanya kartu pertama yang diprioritaskan, sisanya dimuat saat perlu. File: `src/features/product/components/CardProduct.tsx` dan `app/(cashier)/product/page.tsx`.
+
+
+
+Kebersihan kode:
+
+- Komentar panjang dipangkas jadi 1 sampai 2 baris, hanya yang menjelaskan alasan. Aturan ini dari skill antislop-code.
+
+
+
+## Bukti verifikasi
+
+- `pnpm run lint` exit 0.
+
+- `pnpm run build` exit 0, 10 halaman statis.
+
+- Uji klik dengan Playwright di 375x812 dan 1440x900, tanpa error di console. Yang diuji: pencarian dan tombol hapusnya, filter kategori, tambah ke keranjang, menu profil, Logout ke `/login`, ubah tipe order, ubah meja, tombol proses order, pencarian history, memilih baris, dan pagination.
+
+- Lebar halaman di 375px: 375, tidak ada geseran horizontal.
+
+- Semua halaman membalas HTTP 200: `/`, `/product`, `/history`, `/login`, `/signup`, `/admin/dashboard`, `/admin/products`, `/admin/staff`, `/admin/histories`.
+
+
+
+## Masalah yang masih terbuka
+
+Belum dikerjakan, dengan alasannya:
+
+- Tombol "Add to Cart", tombol tambah/kurangi/hapus di keranjang, dan "Process Order" belum punya aksi karena state keranjang belum ada. Ini keputusan PM dan dicatat sebagai pengecualian, bukan lulus. Pekerjaannya disebut "task UI 5" dan masih ditunda.
+
+- Belum ada tampilan loading dan error untuk daftar data. Rekomendasi: tambahkan prop `isLoading` dan `error` di `CardList` dan `HistoryList`.
+
+- Tombol mode gelap belum dibuat. Tokennya sudah siap.
+
+- Halaman `/login`, `/signup`, dan `/admin/*` masih teks polos, belum diberi kerangka tampilan.
+
+- Sisa rapi-rapi kecil: ukuran sentuh checkbox, radio, dan item select; periksa ulang penanda fokus di semua komponen; pastikan tidak ada nama token lama yang masih dipakai; isi halaman non-kasir.
+
+- `anti-slop/` belum di-commit. Kalau folder itu hilang, rujukan audit di dokumen ini ikut putus.
+
+- Script uji klik tidak disimpan di repo, jadi harus dibuat lagi kalau ingin diulang.
+
+- JetBrains Mono tidak bisa diunduh saat build. Kalau ingin dipakai, tambahkan sebagai file lokal, jangan ambil dari internet saat build.
+
+- `design.md` final perlu diisi setelah semua perbaikan selesai. Sekarang isinya masih sumber lisensi, bukan dokumen final project.
+
+
+
+## Cara menjalankan
+
+    pnpm install
+    pnpm run dev      # server pengembangan
+    pnpm run lint     # cek aturan kode
+    pnpm run build    # build produksi
+    pnpm start        # jalankan hasil build
+
+Kalau port masih dipegang server lama, matikan dulu prosesnya dengan `kill` pada PID-nya. Server baru akan gagal naik kalau port dipakai.
+
+
+
+## Riwayat singkat
+
+- Clearday dipakai sebagai arah desain, lalu dibatalkan karena hasilnya tidak disukai. Arah sekarang "Minimalistic": monokrom dengan satu aksen biru, Inter, tombol ink.
+
+- Komponen yang dipakai dari arah itu: token warna, tipografi, radius, bayangan, dan motion; komponen button, input, card, badge, nav, table; efek kaca hanya di nav. Bagian landing page tidak dipakai.
+
+- Logo produk tetap milik Aldi, tidak diganti.
+
+- Ikon tetap Lucide, keputusan Aldi.
+
+- "History dua kolom" dari PRD lama dibatalkan karena konteksnya sudah tidak berlaku.
+
+
+
+## Yang tidak boleh disentuh
+
+- Backend, logika bisnis, API, dan database dalam tugas UI.
+
+- `.env`, token, password, kunci SSH, dan file rahasia lain.

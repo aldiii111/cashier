@@ -25,10 +25,10 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="flex h-12 w-full items-center justify-between gap-2 sm:gap-4 rounded-xl bg-popover px-2.5 sm:px-3 py-1.5 shadow-xs">
+    <header className="glass flex h-16 w-full shrink-0 items-center justify-between gap-2 border-b border-border px-6 sm:gap-4">
       <div className="flex items-center">
         <LogoIcon className="size-8 sm:size-9" />
-        <span className="text-lg sm:text-xl font-bold tracking-tight text-foreground select-none">
+        <span className="font-heading text-h3 font-medium text-foreground select-none">
           ashier
         </span>
       </div>
@@ -41,14 +41,14 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "inline-flex items-center gap-1.5 sm:gap-2 rounded-lg px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium transition-all select-none border",
+                "relative inline-flex h-9 items-center gap-2 rounded-sm px-3 text-small transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] select-none before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
                 item.isActive
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "text-muted-foreground hover:bg-background/80 hover:text-foreground hover:border-border hover:bg-muted/55"
+                  ? "bg-accent text-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <Icon />
-              <span>{item.label}</span>
+              <span className="max-sm:hidden">{item.label}</span>
             </Link>
           );
         })}

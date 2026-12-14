@@ -17,11 +17,12 @@ function FilterBadge({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={isActive}
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all select-none border cursor-pointer",
+        "relative inline-flex h-8 items-center whitespace-nowrap rounded-sm px-3 text-label font-medium select-none transition-[color,background-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-standard)] before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
         isActive
-          ? "border-primary bg-background text-primary shadow-xs font-semibold hover:bg-background/90"
-          : "border-border/40 bg-muted/60 text-foreground/80 hover:bg-muted hover:border-border hover:text-foreground hover:shadow-2xs",
+          ? "bg-card text-foreground shadow-sm"
+          : "bg-transparent text-muted-foreground hover:text-foreground",
         className,
       )}
     >

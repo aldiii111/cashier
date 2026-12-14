@@ -20,20 +20,20 @@ function ProcessButton({
     <Button
       type="button"
       size="lg"
-      className="w-full font-semibold shadow-xs"
+      className="w-full"
       onClick={onProcess}
       disabled={disabled || isLoading}
     >
       {isLoading ? (
         <>
-          <Loader2 className="size-4 animate-spin" />
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           <span>Processing...</span>
         </>
       ) : (
-        <span className="flex w-full justify-center items-center">
+        <span className="flex w-full items-center justify-center gap-2">
           <span>Process Order</span>
           {typeof total === "number" && (
-            <span className="font-bold">${total.toFixed(2)}</span>
+            <span className="tabular-nums">${total.toFixed(2)}</span>
           )}
         </span>
       )}
