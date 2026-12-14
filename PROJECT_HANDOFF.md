@@ -1,6 +1,6 @@
 # Handoff Project Kasir (POS)
 
-Ditulis ulang 2026-12-13. Versi sebelumnya 2026-12-12.
+Diperbarui 2026-12-14. Versi sebelumnya 2026-12-13.
 
 
 
@@ -14,11 +14,11 @@ Project ini masih tahap **UI saja**. Backend, database, dan logika bisnis belum 
 
 ## Status sekarang (ringkas)
 
-- Commit terakhir: `98dd292`.
+- Commit terakhir: `d27d13b` (`refactor: apply Minimalistic design system and accessibility fixes`), `main` berada 1 commit di depan `origin/main`.
 
-- 39 file sudah diubah tapi belum di-commit, semuanya bagian refactor tampilan "Minimalistic".
+- Seluruh perubahan refactor tampilan "Minimalistic", perbaikan aksesibilitas/antislop, update `.gitignore` (`design.md`), dan folder laporan audit `anti-slop/` sudah masuk git (47 file).
 
-- Satu folder baru belum masuk git: `anti-slop/`, isinya laporan audit.
+- `design.md` lokal (di-ignore git) sudah ditulis ulang menjadi dokumen sistem desain project versi 2.1.0.
 
 - `pnpm run lint` bersih (exit 0).
 
@@ -56,9 +56,9 @@ Backend dan logika bisnis dipelajari terpisah, agent sebagai mentor, dan Aldi ya
 
 - `app/` berisi halaman. `(cashier)` untuk product dan history, `(auth)` untuk login dan signup, `(admin)` untuk dashboard, products, staff, histories.
 
-- `src/features/` berisi 7 fitur: product, cart, history, auth, payment, dashboard, staff. Tiga terakhir foldernya masih kosong.
+- `src/features/` berisi 7 fitur: product, cart, history, auth, payment, dashboard, staff. Fitur `auth` dan `payment` baru punya `types.ts` dan `index.ts` (tanpa komponen), sedangkan `dashboard` dan `staff` masih kosong.
 
-- `src/components/ui/` berisi 22 komponen dasar (button, input, card, select, dan lain-lain).
+- `src/components/ui/` berisi 21 komponen dasar (button, input, card, select, dan lain-lain).
 
 - `src/components/` berisi komponen bersama antar fitur: `SearchBar` dan `navbar/`.
 
@@ -105,6 +105,10 @@ Tahap 3, audit:
 - `anti-slop/audit-002-2026-12-11.md` berisi 22 temuan, termasuk masukan dari skill apple-design.
 
 - Audit terbaru dijalankan sambil langsung memperbaiki (mode "during"). Hasilnya ada di bagian berikut.
+
+- Seluruh hasil refactor, perbaikan audit, dan laporan `anti-slop/` sudah di-commit di `d27d13b`.
+
+- `design.md` (lokal, di-ignore git) sudah ditulis ulang 2026-12-13 jadi sistem desain project ini (versi 2.1.0). Isinya: token yang benar-benar dipakai, aturan komponen, pola halaman kasir, dan rencana pola halaman login, signup, serta admin.
 
 
 
@@ -204,17 +208,13 @@ Belum dikerjakan, dengan alasannya:
 
 - Tombol mode gelap belum dibuat. Tokennya sudah siap.
 
-- Halaman `/login`, `/signup`, dan `/admin/*` masih teks polos, belum diberi kerangka tampilan.
+- Halaman `/login`, `/signup`, dan `/admin/*` masih teks polos, belum diberi kerangka tampilan (rencana polanya sudah ada di `design.md` lokal versi 2.1.0, tetapi halaman-halamannya sendiri belum dibangun).
 
 - Sisa rapi-rapi kecil: ukuran sentuh checkbox, radio, dan item select; periksa ulang penanda fokus di semua komponen; pastikan tidak ada nama token lama yang masih dipakai; isi halaman non-kasir.
-
-- `anti-slop/` belum di-commit. Kalau folder itu hilang, rujukan audit di dokumen ini ikut putus.
 
 - Script uji klik tidak disimpan di repo, jadi harus dibuat lagi kalau ingin diulang.
 
 - JetBrains Mono tidak bisa diunduh saat build. Kalau ingin dipakai, tambahkan sebagai file lokal, jangan ambil dari internet saat build.
-
-- `design.md` final perlu diisi setelah semua perbaikan selesai. Sekarang isinya masih sumber lisensi, bukan dokumen final project.
 
 
 
