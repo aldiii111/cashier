@@ -1,5 +1,7 @@
 # Cashier POS Application
 
+Dokumentasi kerja dan handoff dimulai dari [riwayat dan indeks project](docs/HISTORY.md).
+
 A web-based Point of Sale (POS) application that I am actively developing as a follow-up portfolio project, following my work on **Food Ordering**, **MyRecipe**, and **DevSocial**.
 
 The main goal of this project is to build a cashier interface that is fast, responsive, and comfortable for daily operations across both tablet and desktop screens.
