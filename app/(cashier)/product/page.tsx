@@ -43,7 +43,7 @@ export default function ProductPage() {
         />
       </div>
 
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+      <div className="-mx-1.5 -my-1 flex shrink-0 items-center gap-2 overflow-x-auto overflow-y-hidden scroll-px-1.5 px-1.5 py-1.5 touch-pan-x no-scrollbar">
         {[SHOW_ALL, ...CATEGORIES].map((category) => (
           <FilterBadge
             key={category}
@@ -54,8 +54,8 @@ export default function ProductPage() {
         ))}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-hidden -mr-2.5 sm:-mr-3 pr-1">
-        <ScrollArea className="h-full overscroll-contain">
+      <div className="-mr-2.5 min-h-0 flex-1 overflow-hidden">
+        <ScrollArea className="h-full overscroll-contain [&_[data-slot=scroll-area-viewport]]:pr-2.5">
           <CardList isEmpty={filteredDishes.length === 0}>
             {filteredDishes.map((dish, index) => (
               <CardProduct key={dish.id} dish={dish} priority={index === 0} />

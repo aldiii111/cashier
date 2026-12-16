@@ -1,6 +1,6 @@
 # Handoff Project Kasir (POS)
 
-Diperbarui 2026-12-14. Versi sebelumnya 2026-12-13.
+Diperbarui 2026-12-15. Versi sebelumnya 2026-12-14.
 
 
 
@@ -14,9 +14,9 @@ Project ini masih tahap **UI saja**. Backend, database, dan logika bisnis belum 
 
 ## Status sekarang (ringkas)
 
-- Commit terakhir: `d27d13b` (`refactor: apply Minimalistic design system and accessibility fixes`), `main` berada 1 commit di depan `origin/main`.
+- Commit terakhir: `7a978ef` (`docs: update PROJECT_HANDOFF.md with latest commit and design.md status`), `main` berada 2 commit di depan `origin/main` (setelah `d27d13b` untuk refactor "Minimalistic" + audit `anti-slop/`).
 
-- Seluruh perubahan refactor tampilan "Minimalistic", perbaikan aksesibilitas/antislop, update `.gitignore` (`design.md`), dan folder laporan audit `anti-slop/` sudah masuk git (47 file).
+- Perubahan kerja saat ini (belum di-commit): perbaikan fokus ganda pada `CustomerInfo.tsx`, persiapan props `CustomerInfo` + `DUMMY_TABLES` di `src/features/cart/data.ts`, penghapusan `src/features/product/queries.ts` kosong, dan pencatatan rencana arsitektur Zustand Cart di dokumen ini.
 
 - `design.md` lokal (di-ignore git) sudah ditulis ulang menjadi dokumen sistem desain project versi 2.1.0.
 
@@ -198,11 +198,49 @@ Kebersihan kode:
 
 
 
+## Rencana arsitektur Cart & Zustand (disepakati 2026-12-15)
+
+Hasil brainstorming untuk "task UI 5" (state keranjang) sebelum implementasi store:
+
+- Pembagian ruang lingkup store (Opsi A): Zustand **hanya mengurus `cart`** (`useCartStore`), tidak menyimpan `products`. Data produk tetap dari `src/features/product/data.ts` sekarang dan dari database/query saat backend masuk, supaya tidak ada masalah data stok/harga basi di memori browser.
+
+- Lokasi store: di dalam folder **`src/features/cart/store/`** (misalnya `src/features/cart/store/useCartStore.ts`, **bukan** file lepas `src/features/cart/store.ts`), lalu di-export lewat barrel `src/features/cart/index.ts`. Package `zustand` belum terpasang di `package.json` dan perlu ditambahkan saat mulai mengerjakan store.
+
+- Bentuk state awal (`CartState` di `src/features/cart/types.ts`):
+  - `customerName: ""`
+  - `orderType: "Dine in"`
+  - `tableNumber: ""` (mulai kosong agar tampil placeholder `"Select table"`, bukan terisi `"Table 06"`)
+  - `items: []` (mulai dari array kosong; `DUMMY_CART_ITEMS` dipensiunkan setelah store terhubung; `total` tidak disimpan di state melainkan dihitung dengan `.reduce()` dari `items`).
+
+- Actions di store:
+  - `setCustomerName(name)`
+  - `setOrderType(type)` — otomatis mereset `tableNumber` menjadi kosong (`""`) saat pindah ke `"Take away"`
+  - `setTableNumber(table)`
+  - `addItem(dish)` — bila `dish.id` sudah ada di `items`, naikkan `quantity + 1`; bila belum ada, tambahkan `{ dish, quantity: 1 }`
+  - `increaseItem(dishId)`, `decreaseItem(dishId)` (mentok di 1), `removeItem(dishId)`
+  - `clearCart()` — kembalikan seluruh field ke nilai awal setelah order selesai.
+
+- Alur data ke komponen:
+  - `app/(cashier)/product/page.tsx` hanya mengambil selector `addItem` (`useCartStore((s) => s.addItem)`) supaya halaman produk tidak ikut re-render saat isi keranjang atau nama pelanggan berubah, lalu mengopernya ke `CardProduct` (`onAddToCart`).
+  - `CartSidebar.tsx` (`"use client"`) menjadi satu-satunya komponen di panel kanan yang membaca `useCartStore`, menghitung `cartTotal`, lalu memecah data dan handler lewat props ke `CustomerInfo`, `CartList`/`CartItem`, `PriceBreakdown`, dan `ProcessButton`.
+  - `CustomerInfo.tsx` sudah disederhanakan (7 props lurus: `customerName`, `orderType`, `tableNumber`, `tables`, `onCustomerNameChange`, `onOrderTypeChange`, `onTableNumberChange`) dan bug fokus ganda sudah diperbaiki dengan `<input>` native di dalam `FIELD_SHELL`.
+
+- Aturan meja (`tables`) dan validasi "Process Order":
+  - Sumber meja sementara memakai array statis `DUMMY_TABLES` (`string[]`) di `src/features/cart/data.ts` yang dioper lewat prop `tables`. Nanti dapat dinaikkan ke tabel database dengan seed bawaan sederhana tanpa membongkar komponen UI.
+  - Saat `orderType === "Take away"` (Gaya A): kotak "Select Table" tetap tampil di grid 2 kolom namun `disabled` (redup) dan nilainya kosong, supaya tata letak sidebar tidak loncat.
+  - Syarat tombol "Process Order" aktif: keranjang tidak kosong (`items.length > 0`) **dan** `customerName.trim()` wajib terisi. Nomor meja bersifat **opsional** (tidak memblokir proses order meskipun `"Dine in"`).
+
+- Hasil matang transaksi:
+  - Dari `CartState` dirakit menjadi `CreateOrderPayload` (`customerName`, `orderType`, `tableNumber` opsional bila `"Dine in"` dan terisi, `payment`, serta `items: [{ dishId, quantity, notes }]`).
+  - Backend/server yang menerima `CreateOrderPayload` lalu menghasilkan objek `Order` utuh (`id`, `invoiceNum`, `createdAt`, `cashierId`, `status`, dan `total` tervalidasi).
+
+
+
 ## Masalah yang masih terbuka
 
 Belum dikerjakan, dengan alasannya:
 
-- Tombol "Add to Cart", tombol tambah/kurangi/hapus di keranjang, dan "Process Order" belum punya aksi karena state keranjang belum ada. Ini keputusan PM dan dicatat sebagai pengecualian, bukan lulus. Pekerjaannya disebut "task UI 5" dan masih ditunda.
+- Implementasi `useCartStore` di `src/features/cart/store/` dan penyambungan tombol "Add to Cart", tambah/kurangi/hapus di keranjang, serta "Process Order" ("task UI 5"). Rancangan arsitekturnya sudah dikunci di bagian atas dan siap dikerjakan.
 
 - Belum ada tampilan loading dan error untuk daftar data. Rekomendasi: tambahkan prop `isLoading` dan `error` di `CardList` dan `HistoryList`.
 

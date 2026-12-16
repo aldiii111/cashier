@@ -28,7 +28,7 @@ export default function HistoryPage() {
   }, [searchQuery]);
 
   return (
-    <div className="flex flex-1 flex-col gap-2.5 sm:gap-3 min-h-0">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-md:pb-14 sm:gap-3">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shrink-0 p-0.5">
         <div>
           <h1 className="font-heading text-h3 font-medium tracking-tight text-foreground">

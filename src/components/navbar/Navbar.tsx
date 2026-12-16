@@ -25,7 +25,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="glass flex h-16 w-full shrink-0 items-center justify-between gap-2 border-b border-border px-6 sm:gap-4">
+    <header className="glass flex h-14 w-full shrink-0 items-center justify-between gap-2 rounded-lg border border-border px-3.5 sm:h-16 sm:gap-4 sm:px-6">
       <div className="flex items-center">
         <LogoIcon className="size-8 sm:size-9" />
         <span className="font-heading text-h3 font-medium text-foreground select-none">
@@ -40,6 +40,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              aria-label={item.label}
               className={cn(
                 "relative inline-flex h-9 items-center gap-2 rounded-sm px-3 text-small transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] select-none before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
                 item.isActive

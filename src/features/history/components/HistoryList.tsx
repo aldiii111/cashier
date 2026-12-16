@@ -26,7 +26,7 @@ function HistoryList({
         <span className="text-right">Total</span>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-hidden">
+      <div className="min-h-0 flex-1 overflow-hidden">
         <ScrollArea className="h-full overscroll-contain">
           {isEmpty ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">

@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 
 interface ProcessButtonProps {
-  onProcess?: () => void;
+  onProcess?: () => void | Promise<void>;
   isLoading?: boolean;
   disabled?: boolean;
   total?: number;

@@ -22,8 +22,10 @@ function CardList({ children, isEmpty = false }: CardListProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 pr-3 sm:pr-3.5">
-      {children}
+    <div className="@container max-md:pb-16">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 @min-[36rem]:grid-cols-3 @min-[50rem]:grid-cols-4">
+        {children}
+      </div>
     </div>
   );
 }

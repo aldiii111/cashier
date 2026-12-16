@@ -7,10 +7,10 @@ export default function CashierLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-dvh flex-col gap-2 bg-background p-2 text-foreground sm:gap-3 sm:p-3 md:h-screen md:overflow-hidden">
+    <div className="relative flex h-dvh flex-col gap-2 overflow-hidden bg-background p-2 text-foreground sm:gap-3 sm:p-3">
       <Navbar />
-      <div className="flex flex-1 flex-col gap-2 sm:gap-3 md:min-h-0 md:flex-row md:overflow-hidden">
-        <main className="flex-1 min-w-0 min-h-0 rounded-lg bg-card border border-border p-4 flex flex-col">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden sm:gap-3 md:flex-row">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card p-3 sm:p-4">
           {children}
         </main>
         <CartSidebar />

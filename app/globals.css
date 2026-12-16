@@ -305,10 +305,27 @@
     outline: none;
   }
   [data-slot="scroll-area-viewport"] {
-    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     transform: translateZ(0);
   }
+}
+
+/* Suppress browser autofill blue tint while keeping theme surfaces. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  box-shadow: 0 0 0 1000px var(--card) inset;
+}
+
+[data-slot="input"]:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px var(--card) inset, 0 0 0 1px var(--ring);
+}
+
+input:disabled:-webkit-autofill {
+  box-shadow: 0 0 0 1000px var(--muted) inset;
 }
 
 .no-scrollbar {
