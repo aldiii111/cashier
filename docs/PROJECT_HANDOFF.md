@@ -14,9 +14,9 @@ Project ini masih tahap **UI saja**. Backend, database, dan logika bisnis belum 
 
 ## Status sekarang (ringkas)
 
-- Commit terakhir: `2eae955` (`refactor(cashier): refine mobile layout, cart sheet, and customer info props`), `main` berada 4 commit di depan `origin/main` (setelah `d27d13b`, `7a978ef`, dan `82d276d` untuk halaman Login & Signup).
+- Commit terakhir: `62d6acd` (`refactor(history): add 3-column intermediate layout for narrow containers`), `main` berada 5 commit di depan `origin/main` (setelah `d27d13b`, `7a978ef`, `82d276d`, dan `2eae955`), diikuti pemindahan dokumen ini ke `docs/PROJECT_HANDOFF.md` serta perbaikan header 5 kolom pada `HistoryList.tsx`.
 
-- Seluruh perubahan halaman Login & Signup (`82d276d`) serta penyempurnaan responsif mobile kasir, `Sheet` keranjang tunggal, `@container` 2 kolom pada kartu produk, dan persiapan props `CustomerInfo` (`2eae955`) sudah masuk git.
+- Seluruh perubahan halaman Login & Signup (`82d276d`), penyempurnaan responsif mobile kasir + `Sheet` keranjang tunggal + `@container` 2 kolom kartu produk + persiapan props `CustomerInfo` (`2eae955`), serta tabel History 3 tahap (`62d6acd`) sudah masuk git.
 
 - `design.md` lokal (di-ignore git) sudah ditulis ulang menjadi dokumen sistem desain project versi 2.1.0.
 
@@ -63,6 +63,8 @@ Backend dan logika bisnis dipelajari terpisah, agent sebagai mentor, dan Aldi ya
 - `src/components/` berisi komponen bersama antar fitur: `SearchBar` dan `navbar/`.
 
 - `src/hooks/` berisi hook bersama lintas komponen: `use-mobile.ts` (`useIsMobile`, batas `< 768px`).
+
+- `docs/` berisi dokumen handoff project (`PROJECT_HANDOFF.md`).
 
 - Setiap fitur punya `components/`, `data.ts`, `types.ts`, dan `index.ts` (barrel, file yang mengumpulkan export).
 
@@ -124,13 +126,15 @@ Tahap 4, halaman Login dan Signup (2026-12-16):
 
 
 
-Tahap 5, penyempurnaan responsif mobile & minor changes kasir (2026-12-16, commit `2eae955`):
+Tahap 5, penyempurnaan responsif mobile & minor changes kasir (2026-12-16, commit `2eae955` & `62d6acd`):
 
 - Layout kasir 1 layar penuh di semua ukuran layar: `app/(cashier)/layout.tsx` memakai `h-dvh overflow-hidden` sehingga baik layar HP maupun desktop menggulir daftar konten memakai `<ScrollArea>` tipis milik shadcn (tanpa scrollbar bawaan browser di pinggir kanan dan tanpa konflik scroll nyangkut di atas kartu).
 
 - Keranjang mobile tunggal tanpa double cart: `CartSidebar.tsx` memakai `useIsMobile()` (`src/hooks/use-mobile.ts`) dan satu komponen isi internal `CartPanelBody`. Di layar `>= 768px` tampil sebagai `<aside>` kanan; di layar `< 768px` `<aside>` di-unmount penuh dari DOM dan diganti tombol floating `Order` di kanan bawah yang membuka `Sheet` kanan (`w-11/12 max-w-sm` di `src/components/ui/sheet.tsx`). Ruang bawah (`max-md:pb-16` di `CardList.tsx` dan `max-md:pb-14` di `app/(cashier)/history/page.tsx`) menjaga tombol kartu terakhir dan pagination tidak tertutup tombol floating.
 
-- Grid produk & kartu berbasis `@container`: `CardList.tsx` mulai dari 2 kolom sejak layar HP (`360px`), lalu naik ke 3 kolom (`@min-[36rem]`) dan 4 kolom (`@min-[50rem]`) mengikuti lebar kontainer. `CardProduct.tsx` juga memakai `@container` (`@min-[14rem]`) sehingga saat kartu sempit bagian harga dan tombol "Add to Cart" menumpuk rapi, dan saat kartu cukup lebar otomatis berjajar mendatar.
+- Grid produk, kartu, dan tabel history berbasis `@container`:
+  - `CardList.tsx` mulai dari 2 kolom sejak layar HP (`360px`), lalu naik ke 3 kolom (`@min-[36rem]`) dan 4 kolom (`@min-[50rem]`) mengikuti lebar kontainer. `CardProduct.tsx` juga memakai `@container` (`@min-[14rem]`) sehingga saat kartu sempit bagian harga dan tombol "Add to Cart" menumpuk rapi, dan saat kartu cukup lebar otomatis berjajar mendatar.
+  - `HistoryList.tsx` dan `HistoryItem.tsx` sekarang memakai 3 tahap `@container` (Opsi B): di bawah `28rem` tampil 3 baris bertumpuk tanpa header; di `28rem–44rem` (misalnya `557px` atau `1024px` dengan sidebar) tampil tabel 3 kolom (`Invoice + Tanggal`, `Customer + Tipe/Meja`, `Total + Payment`); dan mulai `@min-[44rem]` tampil tabel penuh 5 kolom.
 
 - Perbaikan fokus, autofill, filter, navbar, dan jarak scrollbar:
   - `CustomerInfo.tsx`: fokus ganda dihapus (`<input>` native + `autoComplete="off"` + aturan `input:-webkit-autofill` di `app/globals.css`), ID memakai `useId()`, props disederhanakan menjadi 7 props siap Zustand, dan `DUMMY_TABLES` dipindah ke `src/features/cart/data.ts`.
@@ -192,7 +196,7 @@ Mobile:
 
 - Halaman kasir dulu memaksa tinggi layar penuh saat keranjang masih menumpuk di bawah, jadi di ponsel isinya terpotong. Sempat diubah ke `min-h-dvh`, lalu di `2eae955` dikunci `h-dvh overflow-hidden` di semua layar setelah keranjang mobile dipindah ke `Sheet` kanan sehingga seluruh guliran memakai `ScrollArea` shadcn. File: `app/(cashier)/layout.tsx`.
 
-- Tabel history punya 5 kolom kaku. Di kotak yang sempit, header tabel disembunyikan dan tiap baris disusun jadi 3 baris kecil: invoice dan total di atas, nama pelanggan di tengah, tanggal dan pembayaran di bawah. Pengaturannya memakai container query, artinya mengikuti lebar kotak tabel, bukan lebar layar. File: `src/features/history/components/HistoryItem.tsx` dan `HistoryList.tsx`.
+- Tabel history dulunya punya 5 kolom kaku. Sekarang memakai 3 tahap container query (`< 28rem` 3 baris bertumpuk tanpa header, `28rem–44rem` tabel 3 kolom, dan `>= 44rem` tabel penuh 5 kolom), artinya mengikuti lebar kotak tabel, bukan lebar layar. File: `src/features/history/components/HistoryItem.tsx` dan `HistoryList.tsx`.
 
 - Hasil ukur di lebar 375px: lebar halaman tetap 375, tidak ada geseran ke samping.
 

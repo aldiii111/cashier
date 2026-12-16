@@ -24,9 +24,9 @@ function HistoryList({
         )}
       >
         <span className="truncate">Invoice</span>
-        <span className="hidden truncate @min-[44rem]:block">Date & Time</span>
+        <span className="@min-[44rem]:block hidden truncate">Date & Time</span>
         <span className="truncate">Customer</span>
-        <span className="hidden truncate @min-[44rem]:block">Payment</span>
+        <span className="@min-[44rem]:block hidden truncate">Payment</span>
         <span className="truncate text-right">Total</span>
       </div>
 
