@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PackageSearch } from "lucide-react";
 import { ScrollArea } from "@/src/components/ui/scroll-area";
+import { cn } from "@/src/lib/utils";
 import { HISTORY_GRID } from "./HistoryItem";
 
 interface HistoryListProps {
@@ -17,13 +18,16 @@ function HistoryList({
   return (
     <div className="@container flex-1 min-h-0 rounded-lg bg-card border border-border overflow-hidden flex flex-col">
       <div
-        className={`${HISTORY_GRID} hidden h-10 shrink-0 select-none border-b border-border bg-muted text-label font-medium text-muted-foreground @min-[30rem]:grid`}
+        className={cn(
+          HISTORY_GRID,
+          "hidden h-10 shrink-0 select-none border-b border-border bg-muted text-label font-medium text-muted-foreground @min-[28rem]:grid"
+        )}
       >
-        <span>Invoice</span>
-        <span>Date & Time</span>
-        <span>Customer</span>
-        <span>Payment</span>
-        <span className="text-right">Total</span>
+        <span className="truncate">Invoice</span>
+        <span className="hidden truncate @min-[44rem]:block">Date & Time</span>
+        <span className="truncate">Customer</span>
+        <span className="hidden truncate @min-[44rem]:block">Payment</span>
+        <span className="truncate text-right">Total</span>
       </div>
 
       <div className="min-h-0 flex-1 overflow-hidden">

@@ -1,6 +1,6 @@
 # Handoff Project Kasir (POS)
 
-Diperbarui 2026-12-15. Versi sebelumnya 2026-12-14.
+Diperbarui 2026-12-16. Versi sebelumnya 2026-12-15.
 
 
 
@@ -14,9 +14,9 @@ Project ini masih tahap **UI saja**. Backend, database, dan logika bisnis belum 
 
 ## Status sekarang (ringkas)
 
-- Commit terakhir: `7a978ef` (`docs: update PROJECT_HANDOFF.md with latest commit and design.md status`), `main` berada 2 commit di depan `origin/main` (setelah `d27d13b` untuk refactor "Minimalistic" + audit `anti-slop/`).
+- Commit terakhir: `2eae955` (`refactor(cashier): refine mobile layout, cart sheet, and customer info props`), `main` berada 4 commit di depan `origin/main` (setelah `d27d13b`, `7a978ef`, dan `82d276d` untuk halaman Login & Signup).
 
-- Perubahan kerja saat ini (belum di-commit): perbaikan fokus ganda pada `CustomerInfo.tsx`, persiapan props `CustomerInfo` + `DUMMY_TABLES` di `src/features/cart/data.ts`, penghapusan `src/features/product/queries.ts` kosong, dan pencatatan rencana arsitektur Zustand Cart di dokumen ini.
+- Seluruh perubahan halaman Login & Signup (`82d276d`) serta penyempurnaan responsif mobile kasir, `Sheet` keranjang tunggal, `@container` 2 kolom pada kartu produk, dan persiapan props `CustomerInfo` (`2eae955`) sudah masuk git.
 
 - `design.md` lokal (di-ignore git) sudah ditulis ulang menjadi dokumen sistem desain project versi 2.1.0.
 
@@ -56,11 +56,13 @@ Backend dan logika bisnis dipelajari terpisah, agent sebagai mentor, dan Aldi ya
 
 - `app/` berisi halaman. `(cashier)` untuk product dan history, `(auth)` untuk login dan signup, `(admin)` untuk dashboard, products, staff, histories.
 
-- `src/features/` berisi 7 fitur: product, cart, history, auth, payment, dashboard, staff. Fitur `auth` dan `payment` baru punya `types.ts` dan `index.ts` (tanpa komponen), sedangkan `dashboard` dan `staff` masih kosong.
+- `src/features/` berisi 7 fitur: product, cart, history, auth, payment, dashboard, staff. Fitur `auth` sudah memiliki `components/`, `types.ts`, dan `index.ts`; fitur `payment` baru punya `types.ts` dan `index.ts` (tanpa komponen); sedangkan `dashboard` dan `staff` masih kosong.
 
 - `src/components/ui/` berisi 21 komponen dasar (button, input, card, select, dan lain-lain).
 
 - `src/components/` berisi komponen bersama antar fitur: `SearchBar` dan `navbar/`.
+
+- `src/hooks/` berisi hook bersama lintas komponen: `use-mobile.ts` (`useIsMobile`, batas `< 768px`).
 
 - Setiap fitur punya `components/`, `data.ts`, `types.ts`, dan `index.ts` (barrel, file yang mengumpulkan export).
 
@@ -112,6 +114,34 @@ Tahap 3, audit:
 
 
 
+Tahap 4, halaman Login dan Signup (2026-12-16):
+
+- Layout terpusat 1 kolom borderless (`app/(auth)/layout.tsx`) di atas latar `background` dengan lebar maksimum 384px (`max-w-sm`) dan padding aman untuk layar sempit.
+
+- Komponen reusable di `src/features/auth/components/`: `AuthShell` (logo `LogoIcon` + `ashier`, judul `h1`, tautan pindah halaman dengan area sentuh 44px), `AuthErrorAlert`, `PasswordInput` (toggle show/hide password dengan area sentuh 44px), `LoginForm` (`email`, `password`), dan `SignupForm` (`name`, `email`, `password`). Seluruh komponen dan tipe di-export lewat barrel `src/features/auth/index.ts`.
+
+- `app/(auth)/login/page.tsx` dan `app/(auth)/signup/page.tsx` sudah dirakit dengan `Metadata` masing-masing, lulus `tsc --noEmit`, `pnpm run lint`, dan `pnpm run build`, serta sudah di-commit di `82d276d`.
+
+
+
+Tahap 5, penyempurnaan responsif mobile & minor changes kasir (2026-12-16, commit `2eae955`):
+
+- Layout kasir 1 layar penuh di semua ukuran layar: `app/(cashier)/layout.tsx` memakai `h-dvh overflow-hidden` sehingga baik layar HP maupun desktop menggulir daftar konten memakai `<ScrollArea>` tipis milik shadcn (tanpa scrollbar bawaan browser di pinggir kanan dan tanpa konflik scroll nyangkut di atas kartu).
+
+- Keranjang mobile tunggal tanpa double cart: `CartSidebar.tsx` memakai `useIsMobile()` (`src/hooks/use-mobile.ts`) dan satu komponen isi internal `CartPanelBody`. Di layar `>= 768px` tampil sebagai `<aside>` kanan; di layar `< 768px` `<aside>` di-unmount penuh dari DOM dan diganti tombol floating `Order` di kanan bawah yang membuka `Sheet` kanan (`w-11/12 max-w-sm` di `src/components/ui/sheet.tsx`). Ruang bawah (`max-md:pb-16` di `CardList.tsx` dan `max-md:pb-14` di `app/(cashier)/history/page.tsx`) menjaga tombol kartu terakhir dan pagination tidak tertutup tombol floating.
+
+- Grid produk & kartu berbasis `@container`: `CardList.tsx` mulai dari 2 kolom sejak layar HP (`360px`), lalu naik ke 3 kolom (`@min-[36rem]`) dan 4 kolom (`@min-[50rem]`) mengikuti lebar kontainer. `CardProduct.tsx` juga memakai `@container` (`@min-[14rem]`) sehingga saat kartu sempit bagian harga dan tombol "Add to Cart" menumpuk rapi, dan saat kartu cukup lebar otomatis berjajar mendatar.
+
+- Perbaikan fokus, autofill, filter, navbar, dan jarak scrollbar:
+  - `CustomerInfo.tsx`: fokus ganda dihapus (`<input>` native + `autoComplete="off"` + aturan `input:-webkit-autofill` di `app/globals.css`), ID memakai `useId()`, props disederhanakan menjadi 7 props siap Zustand, dan `DUMMY_TABLES` dipindah ke `src/features/cart/data.ts`.
+  - `app/(cashier)/product/page.tsx`: kontainer deretan `FilterBadge` diberi ruang `px-1.5 py-1.5` (`-mx-1.5 -my-1`) + `overflow-y-hidden touch-pan-x scroll-px-1.5` supaya outline fokus `Tab` tidak terpotong dan tidak bisa tergeser vertikal di mobile.
+  - `src/components/navbar/Navbar.tsx`: bingkai diselaraskan menjadi `rounded-lg border border-border` seperti panel lain, ditambah `aria-label` pada link navigasi saat teks disembunyikan di layar kecil.
+  - `CartSidebar.tsx`: jalur `ScrollArea` keranjang diberi `-mr-2.5` + `pr-2.5` agar batang scrollbar sejajar rapi dan tidak menabrak batas kanan `CartItem`.
+  - `src/features/product/queries.ts` kosong (0 byte) dihapus, dan `ProcessButton.tsx` mendukung `onProcess` async (`void | Promise<void>`).
+  - Diverifikasi dengan Playwright pada ukuran `360x800`, `375x812`, `557x713`, `768x900`, `1024x900`, dan `1440x900` tanpa console/hydration error.
+
+
+
 ## Perbaikan terakhir (antislop, 2026-12-13)
 
 Dijalankan dengan skill `antislop`, `antislop-ui`, `antislop-human`, `antislop-code`, dan `antislop-layoutmobile`.
@@ -160,7 +190,7 @@ Keyboard dan pembaca layar:
 
 Mobile:
 
-- Halaman kasir dulu memaksa tinggi layar penuh, jadi di ponsel isinya terpotong. Sekarang `min-h-dvh` di ponsel dan tetap `md:h-screen` di desktop. File: `app/(cashier)/layout.tsx`.
+- Halaman kasir dulu memaksa tinggi layar penuh saat keranjang masih menumpuk di bawah, jadi di ponsel isinya terpotong. Sempat diubah ke `min-h-dvh`, lalu di `2eae955` dikunci `h-dvh overflow-hidden` di semua layar setelah keranjang mobile dipindah ke `Sheet` kanan sehingga seluruh guliran memakai `ScrollArea` shadcn. File: `app/(cashier)/layout.tsx`.
 
 - Tabel history punya 5 kolom kaku. Di kotak yang sempit, header tabel disembunyikan dan tiap baris disusun jadi 3 baris kecil: invoice dan total di atas, nama pelanggan di tengah, tanggal dan pembayaran di bawah. Pengaturannya memakai container query, artinya mengikuti lebar kotak tabel, bukan lebar layar. File: `src/features/history/components/HistoryItem.tsx` dan `HistoryList.tsx`.
 
@@ -246,7 +276,9 @@ Belum dikerjakan, dengan alasannya:
 
 - Tombol mode gelap belum dibuat. Tokennya sudah siap.
 
-- Halaman `/login`, `/signup`, dan `/admin/*` masih teks polos, belum diberi kerangka tampilan (rencana polanya sudah ada di `design.md` lokal versi 2.1.0, tetapi halaman-halamannya sendiri belum dibangun).
+- Halaman `/login` dan `/signup` sudah dibangun di `82d276d`, namun masih perlu audit manual akhir (termasuk pertimbangan menghapus `previewNotice` sementara dari `LoginForm.tsx` dan `SignupForm.tsx` agar komponen form benar-benar murni sebelum backend masuk).
+
+- Halaman `/admin/*` masih teks polos, belum diberi kerangka tampilan (rencana polanya sudah ada di `design.md` lokal versi 2.1.0, tetapi halaman-halamannya sendiri belum dibangun).
 
 - Sisa rapi-rapi kecil: ukuran sentuh checkbox, radio, dan item select; periksa ulang penanda fokus di semua komponen; pastikan tidak ada nama token lama yang masih dipakai; isi halaman non-kasir.
 
