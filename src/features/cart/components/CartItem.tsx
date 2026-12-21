@@ -14,7 +14,7 @@ interface CartItemProps {
 
 function CartItem({ item, onIncrease, onDecrease, onRemove }: CartItemProps) {
   const { dish, quantity, notes } = item;
-  const totalPrice = dish.price * quantity;
+  const total = dish.price * quantity;
 
   return (
     <div className="flex gap-3 rounded-sm border border-border bg-card p-3 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-input">
@@ -69,7 +69,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }: CartItemProps) {
               variant="ghost"
               size="icon-xs"
               onClick={() => onDecrease?.(dish.id)}
-              disabled={quantity <= 1}
+              disabled={quantity <= 1 || !onDecrease}
               className="bg-muted"
               aria-label="Decrease quantity"
             >
@@ -85,6 +85,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }: CartItemProps) {
               variant="ghost"
               size="icon-xs"
               onClick={() => onIncrease?.(dish.id)}
+              disabled={!onIncrease}
               className="bg-primary text-primary-foreground hover:bg-primary/80"
               aria-label="Increase quantity"
             >
@@ -93,7 +94,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }: CartItemProps) {
           </div>
 
           <span className="text-label font-medium text-foreground tabular-nums">
-            ${totalPrice.toFixed(2)}
+            ${total.toFixed(2)}
           </span>
         </div>
       </div>

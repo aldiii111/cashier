@@ -6,19 +6,53 @@
 
 - Agent hanya mengerjakan UI. Backend, API, database, dan logika bisnis tidak disentuh dalam tugas UI.
 
-- Komponen yang bisa dipakai ulang hanya menerima data lewat props. Dia tidak mengambil data sendiri.
+- Ikuti pola utama **Feature Container & Presentational Components** (lihat bagian di bawah): komponen tampilan yang dipakai ulang (*Presentational*) hanya menerima data lewat props kecil sesuai tugasnya, sedangkan *Feature Container* (`ProductPage`, `HistoryPage`, `CartSidebar`, `PaymentDialog`) menjadi titik perakitan fitur yang membaca `data.ts` (kelak diganti `store/` atau query saat integrasi).
 
-- Data contoh disimpan di `data.ts` per fitur, nanti diganti query saat backend ada.
+- Data contoh disimpan di `data.ts` per fitur, nanti diganti query atau store saat backend/state masuk.
+
+- Jangan membuat state bisnis palsu di tahap UI: dilarang menyimpan draft keranjang lokal palsu, mereset order pura-pura, atau menjalankan simulator transaksi (timer, gagal acak, status sukses otomatis). Jika handler data belum terhubung, kontrol tampil aman (`readOnly` atau `disabled`).
 
 - `.env`, token, password, dan kunci SSH tidak dibaca dan tidak diubah.
 
 - File `design.md` tidak boleh di-commit dan tidak boleh dibagikan, karena lisensinya (Foldline). Yang masuk repo hanya hasil ekstraknya, yaitu token di `app/globals.css`.
+
+## Pola utama: Feature Container & Presentational Components
+
+Seluruh fitur UI wajib mengikuti pembagian **tiga lapis** berikut agar kode tetap ramping dan agent tidak membuat kontrak props berlebihan:
+
+```text
+Lapis 1: Route / Layout (app/**/layout.tsx)
+   └── Memasang kerangka halaman & Feature Container (<CartSidebar />)
+          │
+Lapis 2: Feature Container (ProductPage, HistoryPage, CartSidebar, PaymentDialog)
+   └── Membaca sumber data fitur (data.ts -> kelak store/query) + state UI lokal,
+       lalu memecah props spesifik ke komponen anak
+          │
+Lapis 3: Presentational Components (CustomerInfo, CartItem, CardProduct, CashPayment, dll.)
+   └── Murni menerima props kecil sesuai tugasnya sendiri / komposisi children
+```
+
+1. **Lapis 1 — Route & Layout (`app/**/layout.tsx`)**
+   - Bertugas menyusun kerangka viewport dan posisi panel. Pertahankan `layout.tsx` tetap tipis (Server Component bila tidak butuh state sendiri).
+   - Pasang Feature Container secara langsung (contoh: `<CartSidebar />`). Jika kelak ada data awal dari server, kirim hanya data server yang *serializable* seperlunya (contoh: `tables?: string[]`).
+   - **Larangan**: Jangan menyuapi Feature Container dari `layout.tsx` dengan objek fixture raksasa atau belasan props gabungan milik komponen anak.
+
+2. **Lapis 2 — Feature Container / Perakit Fitur**
+   - Satu komponen induk `"use client"` per area fitur (seperti `ProductPage`, `HistoryPage`, `CartSidebar`, dan `PaymentDialog`) bertugas membaca `data.ts` (kelak `useCartStore` atau query), memegang state UI lokal panel/dialog (buka/tutup modal, tab metode, pencarian/filter, fokus), serta merakit komponen anak.
+   - Boleh menurunkan nilai tampilan langsung yang deterministik dari data yang dipegangnya (seperti `isEmpty`, filter daftar, atau total ringkasan tampilan dari item fitur) tanpa memindahkan logika tersebut ke `layout.tsx`.
+   - **Larangan**: Jangan memperlakukan Feature Container seperti komponen atomik yang meminta "mega-props" (10–20 props operan seluruh anaknya), dan jangan membuat file wrapper tambahan hanya untuk mengoper props ke Feature Container.
+
+3. **Lapis 3 — Presentational Components (Komponen Tampilan Reusable)**
+   - Hanya menerima data dan callback yang benar-benar dipakainya lewat props ringkas; tidak mengimpor `data.ts` atau store global secara langsung.
+   - Jika nilai tampilan sudah bisa dihitung langsung dari prop utamanya sendiri (contoh: harga baris aktif `dish.price * quantity` dari prop `item` di `CartItem`), turunkan langsung di komponen tersebut — jangan menambah prop duplikat dari luar. *(Berbeda dengan data arsip transaksi masa lalu seperti `OrderItem.lineTotal` di `HistoryDetail` yang memang disimpan di model data).*
+   - Gunakan komposisi `children` / slot pada pembungkus daftar atau laci (`CardList`, `CartList`, `HistoryList`, `MobileCartSheet`) agar pembungkus tidak mengoper data/callback item (*tanpa prop drilling*).
 
 ## Organisasi kode
 
 - Selalu terapkan **one feature per folder**. Setiap fitur memiliki satu rumah di `src/features/<nama-fitur>/`. Ikuti rincian di bagian berikut.
 - Simpan komponen bersama lintas fitur di `src/components`, komponen dasar di `src/components/ui`, dan hook bersama di `src/hooks`.
 - Halaman atau komponen penghubung merakit data serta handler. Komponen tampilan menerima props.
+- Utamakan CSS breakpoint/container query untuk ukuran dan susunan responsif. Gunakan JavaScript media query hanya bila perilaku interaksi memang perlu berubah; jangan menghitung lebar layout di JavaScript jika CSS dapat mengaturnya.
 - Pakai token `app/globals.css` dan helper `cn` dari `src/lib/utils.ts` untuk menjaga penggabungan kelas tipografi.
 - Pertahankan logo project, ikon Lucide, fokus keyboard, label aksesibel, dan dukungan reduced motion.
 - Baca panduan Next.js lokal yang relevan sesuai instruksi `AGENTS.md` sebelum menulis kode.
@@ -48,6 +82,16 @@ Struktur ini menunjukkan lokasi tanggung jawab. Buat hanya bagian yang diperluka
 - Hindari ketergantungan ke detail internal fitur lain. Jika komponen menjadi kebutuhan bersama, tempatkan di lokasi bersama seperti pemindahan SearchBar dari product. Jika komposisi memerlukan kemampuan fitur lain, gunakan ekspor publik fitur tersebut.
 
 Aturan ini mengarahkan perubahan berikutnya. Aturan ini tidak memerintahkan refactor seluruh project di luar cakupan tugas.
+
+## Aliran props dan pemilik state UI
+
+- Props langsung dari *Feature Container* ke *Presentational Component* adalah pola utama. Hindari rantai komponen perantara yang hanya meneruskan data tanpa memakainya.
+- Gunakan komposisi `children`/slot pada wrapper tampilan (`CartList`, `CardList`, `HistoryList`, `MobileCartSheet`). Perakit langsung merender item; wrapper tidak menerima data dan callback yang hanya digunakan item.
+- Jangan menambah React Context, store baru, atau komponen wrapper hanya untuk menyembunyikan props.
+- Satu sumber nilai (*single source of truth*) per field: state tampilan lokal (seperti tab metode bayar atau ketikan input mentah di dalam dialog pembayaran) dimiliki oleh *Feature Container* terkait dan diteruskan satu arah ke komponen tampilan anaknya. Jangan menyalin (*mirror*) props ke `useState` atau menyinkronkannya dengan `useEffect`.
+- Jembatan antar fitur (misalnya `CartSidebar` membuka `PaymentDialog`) hanya mengirim data ringkasan dan callback siklus modal yang diperlukan di perbatasan fitur, bukan membocorkan seluruh state internal fitur tujuan ke fitur pemanggil.
+
+Rujukan: [React, props dan composition sebelum Context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context), [hindari mirror props ke state](https://react.dev/learn/choosing-the-state-structure#dont-mirror-props-in-state), dan [satu pemilik untuk setiap state](https://react.dev/learn/sharing-state-between-components#a-single-source-of-truth-for-each-state).
 
 ## Pemeliharaan dokumentasi
 

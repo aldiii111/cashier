@@ -44,7 +44,8 @@ function Pagination({
             type="button"
             onClick={() => onPageChange?.(p)}
             className={cn(
-              "relative size-8 rounded-sm text-label font-medium transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
+              "relative size-8 shrink-0 rounded-sm text-label font-medium transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-['']",
+              p !== currentPage && "hidden sm:inline-block",
               p === currentPage
                 ? "bg-primary text-primary-foreground"
                 : "hover:bg-muted text-foreground"

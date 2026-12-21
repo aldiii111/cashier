@@ -3,6 +3,8 @@
 [Indeks dan riwayat](../HISTORY.md).
 
 - [Rekap audit dan verifikasi terdahulu](baseline-2026-12-16.md) — perbaikan serta bukti dari handoff, bukan pengujian baru.
+- [Verifikasi UI cashier 2026-12-17](cashier-ui-2026-12-17.md) — History detail, clear cart, pembayaran simulasi, dan batas build lingkungan.
+- [Review props dan scroll UI 2026-12-17](ui-props-scroll-2026-12-17.md) — revisi terbaru tanpa simulator/draft lokal, navigasi stabil, dan daftar panjang mobile.
 
 ## Laporan lama di Git
 

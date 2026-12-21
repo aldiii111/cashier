@@ -62,6 +62,7 @@ function CustomerInfo({
             type="text"
             autoComplete="off"
             value={customerName}
+            readOnly={!onCustomerNameChange}
             onChange={(e) => onCustomerNameChange?.(e.target.value)}
             placeholder="Enter customer name"
             className={FIELD_CONTROL}
@@ -74,6 +75,7 @@ function CustomerInfo({
               Order Type
             </Label>
             <Select<OrderType>
+              disabled={!onOrderTypeChange}
               defaultValue="Dine in"
               value={orderType}
               onValueChange={(value) => {
@@ -103,7 +105,7 @@ function CustomerInfo({
             </Label>
             <Select
               value={tableNumber === "" ? null : tableNumber}
-              disabled={isTableDisabled}
+              disabled={isTableDisabled || !onTableNumberChange}
               onValueChange={(value) => {
                 if (value) onTableNumberChange?.(value);
               }}

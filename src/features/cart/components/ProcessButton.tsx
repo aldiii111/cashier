@@ -8,6 +8,7 @@ interface ProcessButtonProps {
   isLoading?: boolean;
   disabled?: boolean;
   total?: number;
+  ref?: React.Ref<HTMLButtonElement>;
 }
 
 function ProcessButton({
@@ -15,9 +16,11 @@ function ProcessButton({
   isLoading = false,
   disabled = false,
   total,
+  ref,
 }: ProcessButtonProps) {
   return (
     <Button
+      ref={ref}
       type="button"
       size="lg"
       className="w-full"

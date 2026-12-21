@@ -7,7 +7,7 @@ export const HISTORY_GRID =
 interface HistoryItemProps {
   order: Order;
   isSelected?: boolean;
-  onSelect?: (order: Order) => void;
+  onSelect?: (order: Order, trigger: HTMLButtonElement) => void;
   className?: string;
 }
 
@@ -73,7 +73,7 @@ function HistoryItem({
   return (
     <button
       type="button"
-      onClick={() => onSelect(order)}
+      onClick={(event) => onSelect(order, event.currentTarget)}
       aria-pressed={isSelected}
       className={cn(rowClass, "w-full text-left")}
     >

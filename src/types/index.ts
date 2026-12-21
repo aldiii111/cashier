@@ -26,6 +26,7 @@ export interface OrderItem {
   dishName: string;
   unitPrice: number;
   quantity: number;
+  lineTotal: number;
   notes?: string;
 }
 
